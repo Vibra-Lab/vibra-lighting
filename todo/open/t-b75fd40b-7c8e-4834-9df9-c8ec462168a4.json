@@ -18,6 +18,7 @@
     "y en Entradas/Salidas apuntar el universo 1 al puerto USB y **guardar el",
     "fichero** — `newshow` respeta el puerto que el fichero ya trae.",
     "`swift midiports.swift` (spectalive/smc-pad) lista los puertos con el nombre que usa",
-    "QLC+ (propiedad `Model`), que es lo unico que permite saber cual es cual."
+    "QLC+ (propiedad `Model`), que es lo unico que permite saber cual es cual.",
+    "Finding from the unattended run of 2026-11-06, recorded here on 2026-12-16 because its branch was never merged; check it against the current code: 2026-11-06 — **Revision de manuales y aprovechamiento del rig (2026-09-01):** **El pad, la proxima vez: Its cause was disproved on the device on 2026-08-29: with USB in, presses still arrive over BLE (spectalive/smc-pad README 'Connecting from the Mac' step 2; docs/show-operation.md 'The SMC-PAD', corrected in 6f9f555). The 2026-08-29 dead surface was a MIDI port picked by its macOS display name instead of QLC+'s CoreMIDI Model name; newshow now preserves the port the file names, and show-operation.md documents the swift midiports.swift re-pick for the USB SINCO ports. No venue check is left. README.md 'The controller' still says to pick SMC-PAD-Master, a display name."
   ]
 }

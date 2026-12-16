@@ -23,6 +23,7 @@
     "3. **Function mode: 0-29 = control DMX**, ya no es suposición: el manual da",
     "   la tabla entera (colores fijos, cambios de color y cuatro efectos auto).",
     "Y confirmar en el 3D que las dos caben donde estaban las CromoWash (son algo",
-    "más grandes: 325x188 mm contra 296x184)."
+    "más grandes: 325x188 mm contra 296x184).",
+    "Finding from the unattended run of 2026-11-06, recorded here on 2026-12-16 because its branch was never merged; check it against the current code: In all three shipped workspaces the washes sit at back truss 4 and 7 (FxItem X 4171 and 7505, Y 4000, Z 1556), between Vortex PC-64 PARs at X 3076/5298 and 6410/8632 (292 mm wide). With the 325 mm body the clearance to each neighbour is at least 786 mm whether XPos is the item's centre or its corner, so the bigger head fits where the CromoWash hung. The definition already carries the Algam manual on all three points: Zoom `BigToSmall` (0 = 50 deg wide), Strobe 0-9 open / 10-255 slow to fast, Function mode 0-29 DMX control, Reset 250-255. - Remains (needs someone watching the rig at the venue): see that the washes come out wide with Zoom 0, that Strobe 0-9 is steady and 10-255 strobes slow to fast, and that Function mode 0-29 takes colour from the DMX channels. If they come out narrow, switch the preset to `SmallToBig` and regenerate the three workspaces."
   ]
 }

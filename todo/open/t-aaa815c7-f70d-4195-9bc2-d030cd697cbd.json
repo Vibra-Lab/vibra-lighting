@@ -19,6 +19,7 @@
     "(aguamarina). En sala: `qlctool probe` sobre el canal 8 de una 7R, apuntar",
     "el color real de cada posición de 8 en 8, y corregir los nombres en",
     "`BEAM-LIGHT-230W-7R.qxf` (los rangos no se tocan). Regenerar después: las",
-    "escenas de rueda cambian de valor si cambian los nombres."
+    "escenas de rueda cambian de valor si cambian los nombres.",
+    "Finding from the unattended run of 2026-11-14, recorded here on 2026-12-16 because its branch was never merged; check it against the current code: **Los nombres de los colores de la rueda de las 7R, confirmar en sala - Blocked (2026-11-14): needs eyes on a real 7R at the venue; no file can say which colour each slot is. Nothing renamed, nothing regenerated. - Next step at the venue: the first 7R is fixture 20 (@219). For each slot midpoint v in 4 12 19 27 35 43 51 59 67 75 83 91 99 107 119, run `.venv/bin/qlctool probe \"QLC+ Setups/Vibra-split.qxw\" 20 --base \"6=248,7=255\" --value v --buttons --out /tmp/probe7r-v.qxw`, fire the scene for channel 8 (Color Wheel) with the lamp on, and write down the colour. Then rename only the Capability text (and Res1) in `QLC+ Fixtures/BEAM-LIGHT-230W-7R.qxf` and regenerate all three shows. The probe build was checked on 2026-11-14 with pinned v0.2.7 (16 scenes plus a walk chaser, exit 0)."
   ]
 }

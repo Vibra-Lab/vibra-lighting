@@ -22,6 +22,7 @@
     "(`mode_park.py`) y la regla `modo sin dueño` no deja que ningun fixture se",
     "quede con ese canal sin escribir. Si con el menu en DMX sigue pasando, lo",
     "siguiente es la cadena: las dos van al final del universo (345-390) detras de",
-    "las cuatro maquinas de humo, con el FT232R sin buffer y sin terminador."
+    "las cuatro maquinas de humo, con el FT232R sin buffer y sin terminador.",
+    "Finding from the unattended run of 2026-11-17, recorded here on 2026-12-16 because its branch was never merged; check it against the current code: **Las dos MAC WASH: mirar el menu RunMode en la lyre (2026-08-30).** La - Blocked 2026-11-17: the only remaining step is reading and setting the RunMode/Channel/DMX Addr menu on the two physical heads at the venue; no file-side work is left. Smallest unblock: someone at the rig sets both heads to `RunMode = DMX`, `23CH`, `345`/`368` and runs a colour look; if the odd colour changes persist, move on to the DMX chain (buffer and terminator)."
   ]
 }

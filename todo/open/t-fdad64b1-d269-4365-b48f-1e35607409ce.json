@@ -23,6 +23,7 @@
     "sin salto al soltar); texto desfasado: los gobos, el prisma y `Escenario`",
     "ya no son Flash, son Toggle en marcos solo en este workspace, y las PAR",
     "CLB2.4 y los LED de humo quedan fuera de los bancos de color (no cambian",
-    "mientras se mantiene una tecla). Detalle: docs/en-sala-dmx-audit-2026-09-26.md §6."
+    "mientras se mantiene una tecla). Detalle: docs/en-sala-dmx-audit-2026-09-26.md §6.",
+    "Finding from the unattended run of 2026-11-13, recorded here on 2026-12-16 because its branch was never merged; check it against the current code: Blocked on an attended session with the rig lit; only the in-room look remains. Engine output already measured (docs/en-sala-dmx-audit-2026-09-26.md section 6: key `1` held gives red heads, release returns to cyan within 50 ms, no intermediate frame). Re-checked against qlctool v0.2.7: all three workspaces bind key `1` to five Rojo Flash buttons with Override and ForceLTP (160 Flash+Override+ForceLTP, 25 Flash+Override); gobos, prism and `Escenario` are now Toggle picks, so that part of the text is stale. pytest 36 passed, vibra_compare --validate identical x3, qlctool check 501 buttons clean. Unblock: at the venue, AUTO + Rig Cyan, hold `1`, watch the 7R beams and MAC WASH go red (not white) and return to cyan without a jump."
   ]
 }
