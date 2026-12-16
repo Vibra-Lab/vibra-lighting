@@ -13,6 +13,9 @@
     "~/p/vibra-blender/vibra.blend`). Lo que se decide mirando: si las",
     "primitivas (caja, base/horquilla/cabeza) bastan o hace falta malla por",
     "aparato, si el humo (`volume_density` 0.08) y el angulo de los haces",
-    "convencen, y si algun aparato mira a donde no debe."
+    "convencen, y si algun aparato mira a donde no debe.",
+    "2026-10-30 headless review, kept 2026-12-16 from a retired branch: every spot light of the .blend was dumped on the mini (now `Blender --background vibra.blend --python dump_spots.py` in spectalive/qlc-blenderdmx). No fixed fixture points where it should not: back-truss PARs land at y -2.58, front-truss CLB2.4 heads at y -0.66 on the DJ deck, panels and LED bars are level, Spray Fogs point up. Mover aim in the render is made up by render_mvr.py, so it says nothing about the rig.",
+    "Cone angles: BEAM 230W 4 deg, MAC WASH 28, CLB2.4 30. PC-64, WX panels, LED bars and Spray Fog have DegreesMax 0 in their qxf, so their 25/30 deg cones are a generator default.",
+    "What spoils the render, to fix before judging haze by eye: (1) render_mvr.py never clears Blender's startup scene, so the default cube reads as the DJ booth and the default light is the glare top right; (2) it sets the floor's dark colour only as viewport colour, so the floor renders light grey; (3) `qlctool mvr` (qlctool/mvr/write_mvr.py) writes only fixtures, so the plot's 12 props never reach Blender. Then regenerate the MVR, render again and decide primitives against a mesh per fixture, and haze 0.08."
   ]
 }
