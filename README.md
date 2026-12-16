@@ -35,8 +35,8 @@ the operating model.
 
 ## The controller
 
-An M-VAVE SMC-PAD drives the console over USB-MIDI (port
-`SINCO SMC-PAD-Master`, omni channel mode "1-16"). The mapping is generated
+An M-VAVE SMC-PAD drives the console over MIDI, normally Bluetooth (QLC+
+port `ble device`, omni channel mode "1-16"). The mapping is generated
 into every workspace - see `qlctool/generate/smc_pad_bindings.py` in
 [spectalive/qlctool](https://github.com/spectalive/qlctool) for the map and its
 capture notes:
@@ -50,8 +50,12 @@ capture notes:
 - **`<` / `>`**: console pages; **pause** = stop all; **record** = blackout
 
 QLC+ setup on a new machine: copy the `.qxi` into QLC+'s InputProfiles
-folder, then Inputs/Outputs -> universe 1 -> Input on `SMC-PAD-Master`,
-profile "M-VAVE SMC-PAD", MIDI channel **1-16**.
+folder, then Inputs/Outputs -> universe 1 -> Input on `ble device`,
+profile "M-VAVE SMC-PAD", MIDI channel **1-16**, and save the workspace.
+QLC+ names a MIDI port by its CoreMIDI `Model`, not the name macOS shows, so
+`SMC-PAD-Master` matches nothing; on USB the pad is three ports all called
+`SINCO`. `swift midiports.swift` (spectalive/smc-pad) prints both names - see
+[docs/show-operation.md](docs/show-operation.md#the-smc-pad).
 
 ## Opening the show from the Dock
 
