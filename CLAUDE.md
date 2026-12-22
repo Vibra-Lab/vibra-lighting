@@ -51,10 +51,8 @@ which loads it in headless QLC+.
 
 ## The backlog
 
-`TODO.md` in this repo, not `~/p/TODO.md` — it moved here on 2026-08-26. Read
-it at the start and end of related work; closed items go to `TODO_LOG.md` in
-this repo with the date and the evidence, then out of the backlog. That log
-moved here from `~/p/TODO_LOG.md` on 2026-09-22, history and all.
+The backlog is this repository's own tadu store under `todo/`, not the one in
+`~/p`. The workflow is the tadu rule in [AGENTS.md](AGENTS.md).
 
 ## QLC+'s own source is at `~/p/qlcplus`
 
@@ -77,7 +75,7 @@ algorithms.
   pad palette match it.
 - the toolkit, installed from `spectalive/qlctool` (pinned in
   `requirements.txt`) into the repo-root `.venv`.
-- `TODO.md` - what is still open, and what is blocked on somebody watching the
+- `todo/` (tadu) - what is still open, and what is blocked on somebody watching the
   rig.
 
 The private context - the show machine, its access, and the decisions behind
