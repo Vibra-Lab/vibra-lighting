@@ -147,7 +147,7 @@ Smoke test, 2026-12-24, macOS, against the pinned `v0.2.7`:
 
 ```bash
 .venv/bin/python -m pytest -q
-# -> 43 passed
+# -> every test passes
 .venv/bin/python tests/vibra_compare.py --validate
 # -> Vibra-split.qxw: identical, 0 finding(s), QLC+ loaded it (and the other two)
 .venv/bin/qlctool check "QLC+ Setups/Vibra-split.qxw"
@@ -167,7 +167,8 @@ Smoke test, 2026-12-24, macOS, against the pinned `v0.2.7`:
 <version>.app` by itself, newest first, widgets build before QML, skipping a
   binary this CPU cannot run (the x86_64 `QLC+ 4.13.1.app` on an arm64 Mac
   without Rosetta). `QLCTOOL_QLCPLUS` still overrides it. Without any QLC+
-  installed, validation silently cannot run - do not claim it passed.
+  installed, `vibra_compare.py --validate` prints `NOT validated` and exits 1 -
+  do not claim it passed.
 - `*.autosave.qxw` files are QLC+'s transient editor state, gitignored;
   never read one as the show.
 - **Installed copies drift.** On 2026-09-01 four of the eleven definitions

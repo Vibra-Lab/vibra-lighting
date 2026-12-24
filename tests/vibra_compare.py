@@ -4,7 +4,8 @@
 
 Exit 0 only when the installed toolkit is the pinned one, every regenerated
 workspace hashes to its baseline, every `qlctool check` rule finds nothing in
-it, and - with --validate - headless QLC+ loads it without a complaint.
+it, and - with --validate - headless QLC+ loads it without a complaint. A QLC+
+that is missing or refuses to start is a failure, said on each line.
 --descriptions regenerates from the .toml descriptions (Task 8 of the
 show-description plan) instead of the CLI flags.
 
@@ -21,8 +22,8 @@ from pathlib import Path
 
 from qlctool.checks.check_workspace import check_workspace
 from qlctool.fixture_library import FixtureLibrary
-from qlctool.validate_workspace import validate_workspace
 from qlctool.workspace import Workspace
+from load_verdict import load_verdict
 from rig_root import RIG_ROOT
 from toolkit_drift import toolkit_drift
 from vibra_regen import regenerate_vibra
@@ -53,13 +54,9 @@ def main(argv: list[str] | None = None) -> int:
             line = f"{name}: {'identical' if same else 'CHANGED ' + hashes[name]}, {len(findings)} finding(s)"
             failed = failed or not same or bool(findings)
             if args.validate:
-                result = validate_workspace(out_dir / name)
-                line += (
-                    ", QLC+ loaded it"
-                    if result.ok
-                    else f", QLC+ reported {len(result.errors)} problem(s)"
-                )
-                failed = failed or not result.ok
+                loaded, verdict = load_verdict(out_dir / name)
+                line += f", {verdict}"
+                failed = failed or not loaded
             print(line)
     return 1 if failed else 0
 

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-4d8be5e3-af69-41a5-a816-19813faa7445",
   "title": "Say QLC+ is missing instead of crashing in vibra_compare --validate",
-  "state": "in_progress",
+  "state": "done",
   "category": "development-environment",
   "type": "bug",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "The three lines are printed, each says it was not validated and why, and the exit code is still 1."
+  ],
+  "closed": "2026-12-24",
+  "result": "Say QLC+ is missing instead of crashing in vibra_compare --validate",
+  "evidence": [
+    "Without QLC+, vibra_compare.py --validate prints the three lines with 'NOT validated: no QLC+ executable found' and exits 1; tests/test_load_verdict.py covers it."
   ]
 }
