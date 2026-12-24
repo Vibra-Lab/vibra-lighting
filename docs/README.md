@@ -23,6 +23,7 @@ the rows below link the copies of the release `requirements.txt` pins.
 | [spectalive/smc-pad](https://github.com/spectalive/smc-pad) (`docs/smc-pad-led.md`) | Lighting the SMC-PAD's pads from the show: why MIDI cannot, the BLE GATT protocol the app uses, and the bridge that reads this show's `Vibra.pads.json` |
 | [usb-dmx-interface.md](usb-dmx-interface.md) | Why the FT232R dongle randomly flashes the rig, the gig-day mitigations, and the researched DIY replacement (Pico or Raspberry Pi) |
 | [spectalive/qlc-blenderdmx](https://github.com/spectalive/qlc-blenderdmx) (`docs/blenderdmx.md`) | The 3D previsualiser: how the rig gets from the QLC+ workspace into BlenderDMX as MVR and GDTF, the coordinate rules, the headless render that proves an export, and what no visualiser shows |
+| [superpowers/](superpowers/) | The dated plans and designs the show description and the operator page were built from; history, not instructions |
 
 This repository is **public**. Machine access - addresses, accounts,
 credentials, SSH - is deliberately not written here; it lives in the owner's

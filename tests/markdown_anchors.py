@@ -2,16 +2,15 @@
 
 import re
 
-HEADING = re.compile(r"#{1,6} (.+)")
+from markdown_prose import markdown_prose
+
+HEADING = re.compile(r" {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$")
 
 
 def markdown_anchors(page: str) -> set[str]:
     anchors: set[str] = set()
-    fenced = False
-    for line in page.splitlines():
-        if line.lstrip().startswith("```"):
-            fenced = not fenced
-        heading = None if fenced else HEADING.match(line)
+    for line in markdown_prose(page):
+        heading = HEADING.match(line)
         if heading is None:
             continue
         text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading[1])

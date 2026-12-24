@@ -1,0 +1,27 @@
+{
+  "tadu": 2,
+  "id": "t-f31effbe-0304-4879-b4a6-d627e0e8ed41",
+  "title": "Make the link tests see every link form",
+  "state": "done",
+  "category": "development-environment",
+  "type": "test",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "Review of dc77673 and 50ac408: tests/test_local_links.py passed a broken link with a title, in angle brackets, by reference, in HTML, from the root, with the wrong case or outside the repository; a ~~~ block or a longer fence gave false headings; docs/README.md left out docs/superpowers/."
+  ],
+  "done_when": [
+    "A test shows each form broken and reported, and valid ones left alone."
+  ],
+  "closed": "2026-12-24",
+  "result": "Make the link tests see every link form",
+  "evidence": [
+    "test_a_broken_link_is_seen (12 forms) and test_a_good_link_is_left_alone (9); docs/README.md has a row for superpowers/."
+  ]
+}
