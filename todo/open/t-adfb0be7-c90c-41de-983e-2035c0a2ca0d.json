@@ -4,8 +4,9 @@
   "title": "Decide on `QLC+ Setups/Vibra-split.qxw` (2026-08-25): the same rig with",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "decision",
+  "priority": "normal",
+  "kind": "decision",
   "notes": [
     "each CLB2.4 patched four times, one fixture per PAR head, so all eight can be",
     "aimed and coloured separately in the 3D view - which QLC+ cannot do for the",

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-5e7da03c-b44e-4235-aa80-ba540655428b",
   "title": "**Velocidad de pan/tilt (canal 5) sin escribir en las cuatro cabezas con",
-  "state": "pending",
+  "state": "cancelled",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
   "type": "untriaged",
   "priority": "untriaged",
@@ -12,5 +12,7 @@
     "retardo, que es lo que queremos. No hay nada que cambiar mientras nadie lo",
     "escriba; si un día se quiere movimiento \"suave\" es este canal y no el tempo",
     "del EFX."
-  ]
+  ],
+  "closed": "2026-12-24",
+  "resolution": "No change needed. Checked 2026-12-24: CromoWash, MAC WASH, BEAM 230W 7R and MiN Wash all declare the channel SpeedPanTiltFastSlow (0 = fast), and no scene in Vibra, Vibra-beats or Vibra-split writes it, so it stays at 0 and the heads follow the EFX without lag."
 }

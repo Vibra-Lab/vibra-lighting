@@ -4,8 +4,9 @@
   "title": "Try the two generated shows on the laptop and say which one holds up:",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "`QLC+ Setups/Vibra.qxw` (real time) and `QLC+ Setups/Vibra-beats.qxw` (chases",
     "on QLC+'s Beats tempo with the audio input as beat generator, 2026-08-25).",

@@ -4,8 +4,9 @@
   "title": "Set the audio-trigger thresholds on site. **Updated 2026-08-27**: the",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "bass band (\"Graves\") is now bound to `Flash 100%`, one of the GOLPES hits",
     "(a Scene, Flash mode, Override, outside any solo frame) — not the",

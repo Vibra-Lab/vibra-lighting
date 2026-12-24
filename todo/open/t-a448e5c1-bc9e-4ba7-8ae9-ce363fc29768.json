@@ -4,8 +4,9 @@
   "title": "Montaje 2026-08-29: las 4 máquinas de humo vertical LED",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "Patcheadas",
     "",

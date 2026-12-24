@@ -4,8 +4,9 @@
   "title": "**Mini Led Moving Head: confirmar en sala los canales 9-16 (adoptados",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "el 2026-09-02).** Tres fuentes que coinciden en los ocho primeros canales",
     "(manual Betopper/Big Dipper LM108, manual SHEHDS 12x12W, personalidad",

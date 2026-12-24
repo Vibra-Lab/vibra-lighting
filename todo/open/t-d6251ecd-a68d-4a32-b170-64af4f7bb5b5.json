@@ -4,8 +4,9 @@
   "title": "Humo, las dos cosas nuevas, verlas en sala (2026-08-30)",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "(1) La",
     "",

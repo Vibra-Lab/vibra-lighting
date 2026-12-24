@@ -4,8 +4,9 @@
   "title": "Invertir la UI",
   "state": "pending",
   "category": "reorganizacion-show-vivo-licencias-orgs-nombre-y-cliente-tactil-2026-09-24",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     ": la receta del show genera la consola virtual con la",
     "",

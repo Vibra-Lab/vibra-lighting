@@ -4,8 +4,9 @@
   "title": "Verify the tablet's bounded priority Flash at the physical rig (2026-10-21)",
   "state": "in_progress",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "A loopback Art-Net capture over AUTO found all 794 steady frames white from",
     "the console Flash button, but the tablet's bounded burst had an AUTO 7R",

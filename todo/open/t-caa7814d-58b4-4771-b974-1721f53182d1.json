@@ -4,8 +4,9 @@
   "title": "Cuando salga la version nueva de QLC+, pasar el show a `--bpm-tap`",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "Ya esta implementado y probado (`qlctool newshow --bpm-tap`, test fechado):",
     "todas las capas que siguen la musica en tempo **Beats** sobre generador",

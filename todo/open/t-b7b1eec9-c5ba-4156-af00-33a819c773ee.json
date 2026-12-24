@@ -4,8 +4,9 @@
   "title": "Probar con el rig el contenido nuevo del 2026-08-28",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "Cinco piezas,",
     "",

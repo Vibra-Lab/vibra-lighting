@@ -4,8 +4,9 @@
   "title": "Confirmar en sala los bancos y los picks mantenidos",
   "state": "pending",
   "category": "auditoria-cruzada-de-los-programas-2026-09-02-claude-codex",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "Desde",
     "",

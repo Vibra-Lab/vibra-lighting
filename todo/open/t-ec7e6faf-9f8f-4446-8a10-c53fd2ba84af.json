@@ -4,8 +4,9 @@
   "title": "Las dos MAC WASH: mirar el menu RunMode en la lyre (2026-08-30)",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "La",
     "",

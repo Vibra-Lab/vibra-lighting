@@ -4,8 +4,9 @@
   "title": "Confirm the strobe values on the fixtures whose shutter channel has **no",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "labelled range** - the PC-64, the CLB2.4, the Mini Led Moving Head and the",
     "WX-60WPS. `qlctool` deliberately leaves them out of `Strobo ON`, because a",

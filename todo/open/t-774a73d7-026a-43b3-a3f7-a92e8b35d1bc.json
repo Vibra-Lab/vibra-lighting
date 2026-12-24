@@ -4,8 +4,9 @@
   "title": "El frost (\"Atomization\", canal 12) de las 7R no se usa nunca",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "low",
+  "kind": "waiting",
   "notes": [
     "Siempre",
     "",

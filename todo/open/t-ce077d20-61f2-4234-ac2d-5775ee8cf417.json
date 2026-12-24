@@ -4,8 +4,9 @@
   "title": "**Confirmar que los golpes de color salen del mismo color en toda la",
   "state": "pending",
   "category": "repaso-del-due-o-sobre-la-programaci-n-2026-09-22",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "sala.** El dueño vio \"los rgb salen como mezclados con blanco\". La mitad era",
     "el emisor White sumándose al RGB (cerrado, `blanco pagado dos veces`) y la",

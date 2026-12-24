@@ -4,8 +4,9 @@
   "title": "**Las dos MAC WASH 1915Z: confirmar en sala lo que dice el manual de",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "su gemela (2026-08-29, actualizado 2026-09-02).** Llegaron en lugar de las",
     "CromoWash, parcheadas en 23 CH en DMX 345 y 368, en el sitio de las",

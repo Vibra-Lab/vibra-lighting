@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-d4c6432a-319f-4a02-b705-0452db20e7ac",
+  "title": "Make --validate prefer the QLC+ build that is native to the Mac",
+  "state": "pending",
+  "category": "development-environment",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "waiting",
+  "created": "2026-12-24",
+  "created_by": "agent:lane",
+  "notes": [
+    "With an x86_64 QLC+ 4.13.1 and an arm64 QLC+ 5 both installed on an Apple Silicon Mac with Rosetta, `qlcplus_binary()` returns the 4.13.1, which prints its banner and loads nothing, so `tests/vibra_compare.py --validate` stops with \"QLC+ produced no output; the workspace was never actually loaded\" on unchanged workspaces. Seen by unattended runs on 2026-11-06, 11-12, 11-15 and 11-16 and until now written only inside unrelated tasks.",
+    "Still true of v0.2.7 by reading (2026-12-24): `runs_here` accepts what Rosetta can run and `qlcplus_candidates` sorts the widgets build first. Not reproduced that day: only QLC+ 5.2.2 was installed.",
+    "The fix belongs to spectalive/qlctool: skip a translated binary on arm64, or prefer the native build, with a test. Then pin that release here. Until then set `QLCTOOL_QLCPLUS` to the QLC+ 5 binary."
+  ]
+}

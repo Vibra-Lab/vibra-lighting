@@ -4,8 +4,9 @@
   "title": "The USB-DMX dongle randomly flashes the rig (2026-08-29)",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "high",
+  "kind": "waiting",
   "notes": [
     "Owner: \"de",
     "",

@@ -4,8 +4,9 @@
   "title": "Position palettes with fanning",
   "state": "pending",
   "category": "qlc-feature-audit-2026-08-27",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     "(QLC+5): Linear/Sine/Square/Saw fan",
     "",

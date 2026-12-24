@@ -4,8 +4,9 @@
   "title": "Multi-backend",
   "state": "pending",
   "category": "reorganizacion-show-vivo-licencias-orgs-nombre-y-cliente-tactil-2026-09-24",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     ": modelo de superficie propio y un adaptador por",
     "",

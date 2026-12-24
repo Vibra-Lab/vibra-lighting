@@ -4,8 +4,9 @@
   "title": "Ver en sala los movimientos nuevos",
   "state": "pending",
   "category": "repaso-del-due-o-sobre-la-programaci-n-2026-09-22",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "Cada figura tiene ahora tres",
     "",

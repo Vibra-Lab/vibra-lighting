@@ -4,8 +4,9 @@
   "title": "Medir el foco de los beam en sala (2026-08-30)",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "Nada escribia el",
     "",

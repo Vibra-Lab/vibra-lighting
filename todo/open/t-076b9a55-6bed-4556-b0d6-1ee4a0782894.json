@@ -4,8 +4,9 @@
   "title": "**Recuperado lo que el show viejo hacía y el generado perdió (auditoría",
   "state": "in_progress",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "2026-08-28, implementado 2026-08-29 — pendiente solo de verlo en el rig).**",
     "Informe completo en `docs/old-vs-new-audit-2026-08-28.md`; regresiones en",

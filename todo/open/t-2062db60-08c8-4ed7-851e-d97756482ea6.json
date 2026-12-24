@@ -4,8 +4,9 @@
   "title": "VC Clock in Schedule mode",
   "state": "pending",
   "category": "qlc-feature-audit-2026-08-27",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "decision",
+  "priority": "low",
+  "kind": "decision",
   "notes": [
     ": start AUTO at opening time, per weekday.",
     "",

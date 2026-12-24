@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b75fd40b-7c8e-4834-9df9-c8ec462168a4",
   "title": "El pad, la proxima vez: USB o Bluetooth, no los dos (2026-08-30)",
-  "state": "pending",
+  "state": "cancelled",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
   "type": "untriaged",
   "priority": "untriaged",
@@ -20,5 +20,7 @@
     "`swift midiports.swift` (spectalive/smc-pad) lista los puertos con el nombre que usa",
     "QLC+ (propiedad `Model`), que es lo unico que permite saber cual es cual.",
     "Finding from the unattended run of 2026-11-06, recorded here on 2026-12-16 because its branch was never merged; check it against the current code: 2026-11-06 — **Revision de manuales y aprovechamiento del rig (2026-09-01):** **El pad, la proxima vez: Its cause was disproved on the device on 2026-08-29: with USB in, presses still arrive over BLE (spectalive/smc-pad README 'Connecting from the Mac' step 2; docs/show-operation.md 'The SMC-PAD', corrected in 6f9f555). The 2026-08-29 dead surface was a MIDI port picked by its macOS display name instead of QLC+'s CoreMIDI Model name; newshow now preserves the port the file names, and show-operation.md documents the swift midiports.swift re-pick for the USB SINCO ports. No venue check is left. README.md 'The controller' still says to pick SMC-PAD-Master, a display name."
-  ]
+  ],
+  "closed": "2026-12-24",
+  "resolution": "Obsolete: the cause was disproved on the device on 2026-08-29. With USB in, presses still arrive over Bluetooth; the dead surface was a port picked by its display name. docs/show-operation.md (The SMC-PAD) and README.md say so, and no venue check is left."
 }

@@ -4,8 +4,9 @@
   "title": "XY Pad presets and floor control",
   "state": "pending",
   "category": "qlc-feature-audit-2026-08-27",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     ": the pad ships bare; QLC+5 supports",
     "",

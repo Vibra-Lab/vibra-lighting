@@ -4,8 +4,9 @@
   "title": "Judge the energy levels against a real night. `Ciclo Energia` walks",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "Ambiente 4 min -> Fiesta 8 -> Peak 40 s -> Fiesta 8 (`ambient_ms`,",
     "`party_ms`, `peak_ms` measured 2026-09-22), with the colour bed and the",

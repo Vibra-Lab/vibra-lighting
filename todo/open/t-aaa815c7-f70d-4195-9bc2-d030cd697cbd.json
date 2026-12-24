@@ -4,8 +4,9 @@
   "title": "**Los nombres de los colores de la rueda de las 7R, confirmar en sala",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "(2026-09-02).** El perfil `Beam 230 SC-295-16CH` de Daslight es nuestra",
     "definición rango por rango (estrobo, pasos de color y gobo, prisma, reset,",

@@ -4,8 +4,9 @@
   "title": "Asegurar el nombre Spectalive",
   "state": "pending",
   "category": "reorganizacion-show-vivo-licencias-orgs-nombre-y-cliente-tactil-2026-09-24",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "low",
+  "kind": "waiting",
   "notes": [
     "(elegido por el dueño 2026-09-24;",
     "",

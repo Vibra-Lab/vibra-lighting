@@ -4,8 +4,9 @@
   "title": "Highlight vocabulary, part 2 - deferred from 2026-08-27 on purpose",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     "Each needs channel work that is unverifiable off-site or a Script: beam",
     "chase one-head-at-a-time (needs shutter-close values; four fixtures still",

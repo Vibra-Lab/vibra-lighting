@@ -4,8 +4,9 @@
   "title": "Vortex PC-64: solo lo decide un banco de pruebas",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "Búsqueda del",
     "",

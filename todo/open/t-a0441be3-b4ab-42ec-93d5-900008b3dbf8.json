@@ -4,8 +4,9 @@
   "title": "New generated content needs an eyeball pass (2026-08-27)",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "The 10",
     "",

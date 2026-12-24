@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-99babdbc-eb99-4526-b7bb-ad45f957317f",
   "title": "**SHIFT reconfigura el pad, y lo descubrimos pulsándolo a ciegas",
-  "state": "in_progress",
+  "state": "done",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
   "type": "untriaged",
   "priority": "untriaged",
@@ -30,5 +30,10 @@
     "`smc_pad_device.py`, así que **el mapa del show es el de fábrica y el pad no",
     "necesita configurarse**. Queda escrito en `docs/show-operation.md`: si los",
     "pads hacen lo que no toca, resetear el pad, no reconfigurarlo."
+  ],
+  "closed": "2026-12-24",
+  "result": "**SHIFT reconfigura el pad, y lo descubrimos pulsándolo a ciegas",
+  "evidence": [
+    "Solved 2026-08-29 with a factory reset from MidiSuite and the four corners re-measured; docs/show-operation.md (The SMC-PAD) now says to reset the pad rather than reconfigure it and never to press SHIFT, and links the manual's table."
   ]
 }

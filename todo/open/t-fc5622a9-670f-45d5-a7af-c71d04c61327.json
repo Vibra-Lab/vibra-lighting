@@ -4,8 +4,9 @@
   "title": "Review `QLC+ Setups/Vibra.qxw`",
   "state": "in_progress",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "- the canonical show built by the",
     "",

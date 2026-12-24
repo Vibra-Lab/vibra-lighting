@@ -4,8 +4,9 @@
   "title": "Iconos en el resto de la consola",
   "state": "pending",
   "category": "repaso-del-due-o-sobre-la-programaci-n-2026-09-22",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "decision",
+  "priority": "low",
+  "kind": "decision",
   "notes": [
     "134 de 600 botones llevan glifo:",
     "",

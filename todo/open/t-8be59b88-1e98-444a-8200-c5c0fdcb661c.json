@@ -4,8 +4,9 @@
   "title": "Check the mirrored movement from the floor. House-right movers (CromoWash",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "#2, beams 21 and 23) now run the EFX backwards so the pairs open and close",
     "together instead of the rig sweeping in parallel. If it reads wrong it is the",

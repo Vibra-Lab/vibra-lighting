@@ -4,8 +4,9 @@
   "title": "Ver en sala los cuatro modos de color automáticos",
   "state": "pending",
   "category": "repaso-del-due-o-sobre-la-programaci-n-2026-09-22",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "`Colores",
     "",

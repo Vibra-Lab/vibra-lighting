@@ -4,8 +4,9 @@
   "title": "**En el Mac del show, después de cada `git pull`: `qlctool install",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "--check`.** En este Mac cuatro de las once definiciones instaladas llevaban",
     "una semana de retraso (rangos del blade de las 7R, grupo Intensity de la",

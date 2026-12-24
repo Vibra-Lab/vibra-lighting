@@ -4,8 +4,9 @@
   "title": "Los blancos usan ahora el emisor White",
   "state": "pending",
   "category": "auditoria-cruzada-de-los-programas-2026-09-02-claude-codex",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "(Mini Led ch7, MAC WASH",
     "",

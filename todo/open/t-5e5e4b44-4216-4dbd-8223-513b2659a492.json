@@ -4,8 +4,10 @@
   "title": "Fixtures",
   "state": "in_progress",
   "category": "reorganizacion-show-vivo-licencias-orgs-nombre-y-cliente-tactil-2026-09-24",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "waiting",
+  "check_on": "2027-01-24",
   "notes": [
     ": `QLC+ Fixtures/` e `InputProfiles/` se quedan aqui; las",
     "",
@@ -13,6 +15,7 @@
     "#2167 los fusiono el mantenedor ese mismo dia (comprobado 2026-09-27),",
     "igual que el perfil del SMC-PAD (#2168); OFL #6164 y #6165 siguen abiertos",
     "sin ningun comentario ni revision el 2026-10-19, y siguen igual el 2026-10-27 (`gh pr view`: 0 revisiones, 0 comentarios, sin cambios desde el 2026-10-19; checks verdes, #6164 solo va por detras de master, y las dos definiciones locales no han cambiado desde el envio). Siguiente: atender la revision de OFL",
-    "cuando llegue. Las retenidas se mandan cuando se confirmen en sala."
+    "cuando llegue. Las retenidas se mandan cuando se confirmen en sala.",
+    "2026-12-24: qlcplus is done; OFL #6164 and #6165 are still open with no review and no comment, untouched since 2026-10-19."
   ]
 }

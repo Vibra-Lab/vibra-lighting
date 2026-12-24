@@ -2,10 +2,14 @@
   "tadu": 2,
   "id": "t-fdc16570-a650-4f60-9130-5f38c4ccd5a7",
   "title": "Put the two CLB2.4 grids in a fixture group. They are in none, so they get",
-  "state": "pending",
+  "state": "blocked",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
+  "blocked_by": [
+    "t-adfb0be7-c90c-41de-983e-2035c0a2ca0d"
+  ],
   "notes": [
     "no colour bank and no matrix - only the rig-wide `Rueda Colores` scenes reach",
     "them (which is why AUTO no longer leaves them dark, 2026-08-25). `qlctool",

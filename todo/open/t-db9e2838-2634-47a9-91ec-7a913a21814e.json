@@ -4,8 +4,9 @@
   "title": "**SMC-PAD LED feedback en QLC+ — funcionando, con pulido pendiente",
   "state": "in_progress",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "(2026-08-29).** Todo el protocolo resuelto y documentado en",
     "https://github.com/spectalive/smc-pad (README + decompile; hasta el 2026-09-26 en",

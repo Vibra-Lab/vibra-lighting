@@ -4,8 +4,9 @@
   "title": "Ver en el rig si las barras ya siguen el show (2026-08-26)",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "waiting",
   "notes": [
     "\"Las",
     "",
