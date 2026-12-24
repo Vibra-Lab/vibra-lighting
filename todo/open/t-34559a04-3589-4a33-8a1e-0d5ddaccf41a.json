@@ -1,0 +1,24 @@
+{
+  "tadu": 2,
+  "id": "t-34559a04-3589-4a33-8a1e-0d5ddaccf41a",
+  "title": "Pin a qlctool release that finds QLC+ 5.3, whose executable is now qlcplus5",
+  "state": "pending",
+  "category": "development-environment",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "waiting",
+  "created": "2026-12-24",
+  "created_by": "agent:lane",
+  "related": [
+    "t-caa7814d-58b4-4771-b974-1721f53182d1"
+  ],
+  "discovered_from": "t-2811a0d1-7f31-42dc-b61b-e379a6c4447a",
+  "notes": [
+    "From 5.3.0 on the QML executable is Contents/MacOS/qlcplus5, no longer qlcplus-qml. qlctool v0.2.7 looks only for qlcplus and qlcplus-qml (qlcplus_binary.py, qlcplus_bundles.py, qlcplus_candidates.py), and validate_workspace.py takes any name not ending in -qml for QLC+ 4 and starts it with --nogui, so QLCTOOL_QLCPLUS does not help either.",
+    "Seen 2026-12-24: validate_workspace against the 5.3.1 app raised FileNotFoundError; the same workspaces loaded clean when its QML path was called directly.",
+    "The fix belongs to spectalive/qlctool: accept qlcplus5 in the three lists and in the QML test, with a test. Then pin that release here. Nothing breaks while 5.2.2 stays installed."
+  ],
+  "done_when": [
+    "vibra_compare.py --validate loads the three workspaces with only QLC+ 5.3.x installed"
+  ]
+}

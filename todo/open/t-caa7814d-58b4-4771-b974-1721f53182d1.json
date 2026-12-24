@@ -1,7 +1,7 @@
 {
   "tadu": 2,
   "id": "t-caa7814d-58b4-4771-b974-1721f53182d1",
-  "title": "Cuando salga la version nueva de QLC+, pasar el show a `--bpm-tap`",
+  "title": "Pasar el show a `--bpm-tap` cuando el Mac del show suba a QLC+ 5.3",
   "state": "pending",
   "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
   "type": "feature",
@@ -27,6 +27,7 @@
     "la rueda de color de los 4 BEAM 230W y no tocaba las PAR, pero parecia un",
     "on/off y se comportaba como un pick (\"el boton color beam parece un on of",
     "pero realmente cambia como la rueda\", dueño, 2026-09-22). Los beams toman el",
-    "color del rig y la tecla `C` es ahora el modo de colores simples."
+    "color del rig y la tecla `C` es ahora el modo de colores simples.",
+    "2026-12-24: QLC+ 5.3.1 ya esta publicado y entiende ControlBPM: un show generado con --bpm-tap carga sin el aviso. Falta subir de version el Mac del show, y antes: (a) que qlctool encuentre el ejecutable nuevo (qlcplus5); (b) decidir que pasa con el MaxHold de los botones Flash, que solo tiene el QLC+ modificado y no el 5.3.1 oficial; (c) segun el codigo, solo un tap mueve el BPM global: un tempo enviado por la web o la tablet no lo moveria. Detalle en docs/show-operation.md."
   ]
 }

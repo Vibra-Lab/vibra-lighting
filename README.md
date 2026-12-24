@@ -69,6 +69,10 @@ python3 ../qlc-launcher/install.py \
   --name "QLC+ Vibra"
 ```
 
+From QLC+ 5.3 on, the executable inside the app is called `qlcplus5`, not
+`qlcplus-qml`. What else changes for this show is in
+[docs/show-operation.md](docs/show-operation.md#when-a-newer-qlc-arrives).
+
 ## Working on it
 
 From the repository root:

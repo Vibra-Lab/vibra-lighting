@@ -299,6 +299,33 @@ rules:
 
 ### When a newer QLC+ arrives
 
+It has arrived: 5.3.0 on 2026-10-05 and 5.3.1 on 2026-11-05. The show still runs
+on 5.2.2. On 2026-12-24 the official 5.3.1 build for macOS was run next to 5.2.2,
+from a scratch folder, on copies of the workspaces with the inputs and outputs
+removed:
+
+- **The three workspaces load** with no error, as they do in 5.2.2.
+- **`Vibra.qxw` plays the same.** Its eight room states were started over the web
+  interface in both versions and all of them light. `Vibra-split.qxw` was played
+  on 5.3.1 only, and all eight light there too. The still states send the same
+  values on every channel in both versions when they are started in the same
+  order. The moving ones step at random, so only their activity was compared, not
+  their values.
+- **`--bpm-tap` loads clean.** 5.3.1 knows `ControlBPM`; 5.2.2 still logs
+  "Unknown speed dial tag". Two things to know before moving to it, both read in
+  the 5.3.1 source and not tried: only a **tap** moves the global BPM
+  (`VCSpeedDial::tap()`), and the web interface can send a time, a step or a
+  factor but not a tap, so a tempo sent from a phone or tablet would not move the
+  show.
+- **The program inside the app has a new name.** `Contents/MacOS/qlcplus-qml` is
+  now `Contents/MacOS/qlcplus5`. qlctool v0.2.7 looks for the old names, so with
+  only 5.3.x installed `--validate` finds no QLC+, and `QLCTOOL_QLCPLUS` does not
+  help: it takes any name not ending in `-qml` for QLC+ 4. Every command that
+  names the executable, the Dock app's `--qlcplus` included, needs the new path.
+
+Not checked: the rig itself, the SMC-PAD, DMX over USB, the tablet and the
+audio-driven `--beats` build with a real input.
+
 `qlctool newshow --bpm-tap` builds the show the way it *should* be built once
 QLC+ supports `ControlBPM`: every music-following layer in **Beats** tempo
 over an Internal generator, and page 1's tap driving the global BPM instead of

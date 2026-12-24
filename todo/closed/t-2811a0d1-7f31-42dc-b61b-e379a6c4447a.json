@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-2811a0d1-7f31-42dc-b61b-e379a6c4447a",
   "title": "Check the shipped workspaces against QLC+ 5.3.1",
-  "state": "in_progress",
+  "state": "done",
   "category": "development-environment",
   "type": "test",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "The documents say what 5.3.1 does with the three workspaces and with --bpm-tap"
+  ],
+  "closed": "2026-12-24",
+  "result": "Check the shipped workspaces against QLC+ 5.3.1",
+  "evidence": [
+    "2026-12-24, QLC+ 5.3.1 for macOS next to 5.2.2, workspace copies without I/O: the three workspaces and a --bpm-tap build load with no error in both; the eight room states of Vibra.qxw light in both, and the four still ones send identical values on all 389 channels when started in the same order. Written in docs/show-operation.md (When a newer QLC+ arrives), docs/rig.md and README.md. Linux gate: tests pass, 3 workspaces identical, 0 findings. Not checked: rig, pad, DMX USB, tablet, audio input."
   ]
 }

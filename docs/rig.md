@@ -210,12 +210,14 @@ fixture that does and it will divide rather than take the rest down with it.
   four CromoWash switched to it read full travel on the coarse channels. It was
   the right diagnosis of the symptom and the wrong cure - and it would have
   meant changing the mode on every fixture from its own panel.
-- **A newer QLC+ changes nothing.** 5.2.2 is the latest release, so the only
-  newer thing is a nightly; the macOS artifact for 5.3.0 GIT was downloaded and
-  run against this show and read exactly what 5.2.2 reads. The engine symbols
-  say why: `FadeChannel::primaryChannel`, `addChannel` and `channelCount` are
-  all already exported by 5.2.2, so the secondary-channel machinery is not new
-  and `updateChannel` is a refactor of `getChannelFader`, not a fix.
+- **A newer QLC+ changes nothing.** 5.2.2 was the latest release at the time, so
+  the only newer thing was a nightly; the macOS artifact for 5.3.0 GIT was
+  downloaded and run against this show and read exactly what 5.2.2 reads. The
+  engine symbols say why: `FadeChannel::primaryChannel`, `addChannel` and
+  `channelCount` are all already exported by 5.2.2, so the secondary-channel
+  machinery is not new and `updateChannel` is a refactor of `getChannelFader`,
+  not a fix. 5.3.1 has been released since:
+  [what it does with this show](show-operation.md#when-a-newer-qlc-arrives).
 
 ### Smoke does not show in the 3D view
 
