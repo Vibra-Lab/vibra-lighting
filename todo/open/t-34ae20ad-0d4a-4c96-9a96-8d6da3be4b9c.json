@@ -39,6 +39,7 @@
     "la hipotesis de la carrera pierde fuerza; lo comun a los dos es un Chaser",
     "cambiando de estado. No se reprodujo a proposito: 300 estados a 1.2 s en el",
     "show viejo y en el nuevo, y 599 a 0.6 s con tres clientes conectando y",
-    "consultando, 6 min cada uno, sin caida. No depende del show."
+    "consultando, 6 min cada uno, sin caida. No depende del show.",
+    "2026-12-24, leyendo el codigo de QLC+: el 5.3.1 lleva el mismo Qt 6.10.3 y sigue sin mutex en m_attributes y m_overrideMap, pero su cambio 'qmlui: guard QQuickItem objects with QPointer' (0eee616b5, 2026-10-24) deja de usar objetos QML ya destruidos en los widgets de la consola virtual. Podria ser esta caida; sin probar, porque no se sabe reproducir. No hay informes de otra caida en el mini a dia de hoy. Si se repite, probar el 5.3.1 antes que un parche propio."
   ]
 }

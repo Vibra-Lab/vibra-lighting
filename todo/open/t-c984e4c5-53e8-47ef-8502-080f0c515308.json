@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-c984e4c5-53e8-47ef-8502-080f0c515308",
+  "title": "Decide whether to remove log/log2026-11-04.txt, a runtime log committed by accident",
+  "state": "pending",
+  "category": "development-environment",
+  "type": "decision",
+  "priority": "low",
+  "kind": "decision",
+  "created": "2026-12-24",
+  "created_by": "agent:lane",
+  "notes": [
+    "Added by an automatic checkpoint commit on 2026-11-06: 190 KB, 3734 copies of the line 'failed to stat config.ini'. Nothing in the repository refers to it and it holds nothing sensitive. Suggested: delete it and add log/ to .gitignore. Left in place because an unattended run does not delete files it did not create."
+  ]
+}
