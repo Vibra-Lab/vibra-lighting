@@ -1,0 +1,23 @@
+{
+  "tadu": 2,
+  "id": "t-2811a0d1-7f31-42dc-b61b-e379a6c4447a",
+  "title": "Check the shipped workspaces against QLC+ 5.3.1",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "test",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:lane",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
+  "notes": [
+    "QLC+ 5.3.0 (2026-10-05) and 5.3.1 (2026-11-05) are released; the show and its documents were written against 5.2.2 and still call it the latest release.",
+    "Off the rig: load Vibra, Vibra-beats and Vibra-split in 5.3.1, compare its log with 5.2.2, and see whether the global BPM tap (`qlctool newshow --bpm-tap`) is understood there. Nothing is installed or upgraded."
+  ],
+  "done_when": [
+    "The documents say what 5.3.1 does with the three workspaces and with --bpm-tap"
+  ]
+}
