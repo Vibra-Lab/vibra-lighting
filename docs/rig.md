@@ -1,26 +1,32 @@
 # The rig
 
-29 patched fixtures on **one universe**, DMX addresses 1-390 contiguous, zero
-overlaps (verified by `qlctool patch`, which is a test). Output is the QLC+
-**DMX USB** plugin with `UID="None"`, so it binds to whatever USB-DMX interface
-is connected.
+34 patched fixtures on **one universe**, DMX addresses 1-390 with 299 and 300
+free and zero overlaps (`qlctool patch` lists them).
+`Vibra-split.qxw` patches the same machines as 40, because it takes
+[each CLB2.4 as four](#the-split-as-a-copy-to-look-at-2026-08-25). Output is the
+QLC+ **DMX USB** plugin with `UID="None"`, so it binds to whatever USB-DMX
+interface is connected.
 
-A naive scan reporting "369 fixtures" is wrong: 342 of those are fixture-ID
-*references* inside scenes and groups.
+A naive scan that counts every `<Fixture>` in the file finds hundreds: the rest
+are fixture-ID *references* inside scenes and groups.
 
-| Qty | Fixture | Mode | ch | Moves |
-| --- | --- | --- | --- | --- |
-| 4 | Pro-Lights CromoWash100 | Advanced | 12 | yes |
-| 2 | Mac Mah MAC WASH 1915Z | 23 Channel | 23 | yes |
-| 2 | Stairville LED Bar 240/8 RGB | - | 24 | no |
-| 2 | Stairville CLB2.4 PAR | - | 14 | no |
-| 7 | Vortex PC-64 LED S | Default | 5 | no |
-| 2 | Chauvet MiN Wash | 13 Channel | 13 | yes |
-| 2 | LED Beam Mini Moving Head | 16 Channels | 16 | yes |
-| 4 | Generic BEAM 230W 7R | 16 channel | 16 | yes |
-| 2 | HYULIGHTS WX-60WPS-48PARTITION | A MODE 8CH | 8 | no |
-| 1 | Stairville AF-150 (fog) | Generic Smoke / Amount | 1 | - |
-| 4 | Generic LED Spray Fog (humo vertical) | 7 Channel | 7 | - |
+**DMX start** is the address to set on each unit, in the order QLC+ numbers
+them. `tests/test_rig_page.py` compares these counts, this table, the split
+and the groups with the shipped workspaces.
+
+| Qty | Fixture | Mode | ch | DMX start | Moves |
+| --- | --- | --- | --- | --- | --- |
+| 4 | Pro-Lights CromoWash100 | Advanced | 12 | 1, 13, 136, 148 | yes |
+| 2 | Stairville LED Bar 240/8 RGB | 24-channel | 24 | 25, 49 | no |
+| 2 | Stairville CLB2.4 Compact LED PAR System | 14 Channel | 14 | 73, 87 | no |
+| 7 | Vortex PC-64 LED S | Default | 5 | 101, 106, 111, 116, 121, 126, 131 | no |
+| 2 | Chauvet MiN Wash | 13 Channel | 13 | 160, 173 | yes |
+| 1 | Generic Generic Smoke (the Stairville AF-150) | Amount | 1 | 186 | no |
+| 2 | LED Beam Mini Led Moving Head | 16 Channels | 16 | 187, 203 | yes |
+| 4 | Generic BEAM 230W 7R | 16 channel | 16 | 219, 235, 251, 267 | yes |
+| 4 | HYULIGHTS WX-60WPS-48PARTITION | A MODE - DMX 8 CH | 8 | 283, 291, 301, 309 | no |
+| 4 | Generic LED Spray Fog (humo vertical) | 7 Channel | 7 | 317, 324, 331, 338 | no |
+| 2 | Mac Mah MAC WASH 1915Z | 23 Channel | 23 | 345, 368 | yes |
 
 **Fourteen fixtures move**, not six: the CromoWash100, the MiN Wash and the MAC
 WASH 1915Z are moving washes. Selecting movers by capability (a fixture with
@@ -328,7 +334,7 @@ Built with the toolkit, not by hand:
 
 ```bash
 qlctool patch Vibra.qxw --remove 4 --remove 5 --out step1.qxw
-qlctool patch step1.qxw --add "Stairville|CLB2.4 PAR (split)|Master + PAR|0|73|CLB2.4 1 PAR 1 (master)" ... --out step2.qxw
+qlctool patch step1.qxw --add "Stairville|CLB2.4 PAR head (split)|Master + PAR|0|73|CLB2.4 1 PAR 1 (master)" ... --out step2.qxw
 qlctool patch step2.qxw --group-size "2=7x3" --group-add "2=29@3,0" ... --out split-patch.qxw
 qlctool newshow split-patch.qxw --plot "QLC+ Setups/vibra-stage-plot-split.json" \
   --out "QLC+ Setups/Vibra-split.qxw" --validate
@@ -375,7 +381,7 @@ really has.
 | --- | --- | --- | --- |
 | 0 | BarrasLed | 8x2 | 2, 3 |
 | 1 | Cabezas | 12x1 | 0, 1, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23 |
-| 2 | PAR | 15x1 (7x1 on the pre-split patch) | 6-12, 29-36 |
+| 2 | PAR | 15x1 (7x1 on the pre-split patch) | 6-12, 29-36 (6-12 on the pre-split patch) |
 | 3 | PixelesLed | 4x1 | 24, 25, 27, 28 |
 | 4 | Lyres | 3x2 | 41, 42 (33, 34 on the pre-split patch) - one cell per ring |
 
@@ -454,10 +460,21 @@ and shuffling the survivors would move every remaining head in every pattern.
 
 ## Smoke machines
 
-Two, and they are handled apart from everything else: every generator skips
-fixtures whose definition says `<Type>Smoke</Type>`, because a pump caught in an
-"all dimmers to full" scene runs until the tank is empty. Only the smoke
-generator drives them - a burst, then a long wait, on a loop.
+Five: the AF-150, which makes the haze, and the four vertical LED Spray Fog.
+Their definitions say `<Type>Smoke</Type>`, and no generator raises a smoke
+channel along with the lights, because a pump caught in an "all dimmers to full"
+scene runs until the tank is empty. Only two things open a pump:
+
+- **The timer**, for the AF-150 alone: `Humo Auto` and its slower versions, a
+  burst and then a long wait, on a loop.
+- **A person**: `HUMO YA` for the AF-150 and `HUMO VERT` for the four verticals,
+  for as long as the button is held, or the desk's version of each, which stops
+  by itself after five seconds. Nothing fires the verticals on its own, and
+  `Humo Vertical` (key `N`) opens no pump: it is only the panels' light to go
+  with the column.
+
+The LEDs in the verticals are lights like any other, so they follow the colour
+wheel, the flashes and the strobe with the pump shut.
 
 ## Fixture definitions
 

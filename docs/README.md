@@ -9,7 +9,7 @@ the rows below link the copies of the release `requirements.txt` pins.
 | Document | What is in it |
 | --- | --- |
 | [qxw-format.md](https://github.com/spectalive/qlctool/blob/v0.2.7/docs/qxw-format.md) | The `.qxw` workspace format, reverse-engineered and confirmed against the real shows: every function type's XML, the traps, and what changed between QLC+ versions |
-| [rig.md](rig.md) | The 29 patched fixtures, the groups, which ones move, and how far each fixture definition has been verified |
+| [rig.md](rig.md) | The patched fixtures and their DMX addresses, the groups, which ones move, and how far each fixture definition has been verified |
 | [show-operation.md](show-operation.md) | How these shows are actually run - unattended - and the console and keyboard that follows from that |
 | [qlcplus-environment.md](https://github.com/spectalive/qlctool/blob/v0.2.7/docs/qlcplus-environment.md) | Where QLC+ keeps fixture definitions, how to validate a workspace headless, and which QLC+ versions are in play |
 | [toolkit.md](https://github.com/spectalive/qlctool/blob/v0.2.7/docs/toolkit.md) | What `qlctool` does, command by command, and the two safety nets it rests on |

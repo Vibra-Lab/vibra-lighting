@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ca9777ad-5f72-4a5c-a170-55e79f88829d",
   "title": "Make docs/rig.md describe the patch that ships",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "docs",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "The fixture, split and group tables match the shipped workspaces and a test compares them."
+  ],
+  "closed": "2026-12-24",
+  "result": "Make docs/rig.md describe the patch that ships",
+  "evidence": [
+    "docs/rig.md now gives the 34 fixtures (40 in the split show) with their modes and DMX start addresses, four panels and five smoke machines. tests/test_rig_page.py compares the counts, the fixture, split and group tables with the three shipped workspaces: 11 pass on the new page, and against the old page the fixture, quantity and group tests fail. The key table and the panel page no longer say key N makes smoke."
   ]
 }

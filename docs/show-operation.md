@@ -538,7 +538,7 @@ only keys that cannot collide with a colour bank on 1-0.
 | `K` | Dimmer Secuencia (rotation of the three) | page 3 |
 | `S` | Strobo ON (shutter) | page 3 |
 | `D` | Strobo OFF (shutter) | page 3 |
-| `N` | Humo Vertical (vertical smoke with its light) | page 3 |
+| `N` | Humo Vertical (only the panels' light for the smoke column: the smoke is `U`) | page 3 |
 | `1`-`0` | held colour banks | page 3 |
 | `PgDown` | next page | anywhere |
 | `PgUp` | previous page | anywhere |

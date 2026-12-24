@@ -1,0 +1,23 @@
+{
+  "tadu": 2,
+  "id": "t-14589698-d2f6-4dfc-b53e-3b648c9a9cb1",
+  "title": "Decide whether Vibra-split.qxw lights the pad like the other two shows",
+  "state": "pending",
+  "category": "revision-de-manuales-y-aprovechamiento-del-rig-2026-09-01",
+  "type": "decision",
+  "priority": "normal",
+  "kind": "decision",
+  "created": "2026-12-24",
+  "created_by": "agent:lane",
+  "related": [
+    "t-db9e2838-2634-47a9-91ec-7a913a21814e",
+    "t-adfb0be7-c90c-41de-983e-2035c0a2ca0d"
+  ],
+  "notes": [
+    "2026-12-24: Vibra.qxw and Vibra-beats.qxw patch universe 1 to the 'SMC-PAD LED Bridge' MIDI port as Output and Feedback. Vibra-split.qxw, the one the README calls the current patch, has only the pad's Input, and has never had the other two in its history. With it loaded QLC+ has no feedback patch for the bridge, so the pads should stay at the idle colour (read from the files, not tried with a pad).",
+    "Why ask: QLC+ falls back to the saved line number when a port is missing, so on a machine without the bridge the Output could go to another MIDI port. newshow keeps whatever patch the file already has, so the change is made once in the show file, with its hash in tests/vibra_baseline.json."
+  ],
+  "done_when": [
+    "Vibra-split.qxw carries the same two lines and a test holds the three shows to it, or the manual says the split show does not light the pad."
+  ]
+}
