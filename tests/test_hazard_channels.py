@@ -9,7 +9,7 @@ the fader down; the pumps belong to the timer and to the held buttons.
 import pytest
 from hazard_writes import hazard_writes
 from lxml import etree
-from qlctool.fixture_library import FixtureLibrary
+from qlctool.fixture_library import SYSTEM_FIXTURES, FixtureLibrary
 from qlctool.iter_local import iter_local
 from qlctool.workspace import Workspace
 from rig_root import RIG_ROOT
@@ -97,3 +97,27 @@ def test_a_sequence_is_not_called_safe():
     workspace = load("Vibra.qxw")
     next(iter_local(workspace.root, "Function")).set("Type", "Sequence")
     assert any("Sequence" in o for o in hazard_writes(workspace, FixtureLibrary.load()))
+
+
+@pytest.mark.parametrize(
+    "model, old, new, fixture, channel",
+    [
+        ("Generic Smoke", "<Type>Smoke", "<Type>Hazer", AF150, 0),
+        ("BEAM 230W 7R", '<Group Byte="0">Maintenance', '<Group Byte="0">Effect', BEAM, 15),
+    ],
+)
+def test_a_pump_or_a_lamp_is_known_however_it_is_typed(model, old, new, fixture, channel, tmp_path):
+    rig = RIG_ROOT / "QLC+ Fixtures"
+    source, text = next(
+        (path, text)
+        for folder in (rig, SYSTEM_FIXTURES)
+        for path in folder.glob("*.qxf")
+        if f"<Model>{model}</Model>" in (text := path.read_text(encoding="utf-8"))
+    )
+    assert old in text
+    (tmp_path / source.name).write_text(text.replace(old, new), encoding="utf-8")
+    workspace = load("Vibra.qxw")
+    level = level_fader(workspace)
+    etree.SubElement(level, level[0].tag, Fixture=str(fixture)).text = str(channel)
+    (offence,) = hazard_writes(workspace, FixtureLibrary.load([tmp_path, rig]))
+    assert offence.endswith(f"channel {channel + 1}")
