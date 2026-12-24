@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-ca9777ad-5f72-4a5c-a170-55e79f88829d",
+  "title": "Make docs/rig.md describe the patch that ships",
+  "state": "in_progress",
+  "category": "general",
+  "type": "docs",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:lane",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
+  "notes": [
+    "2026-12-24: the page says 29 fixtures on contiguous addresses 1-390 and two pixel panels. Vibra.qxw patches 34 (Vibra-split.qxw 40), four panels, and 299-300 are free. It says there are two smoke machines; there are five. No page lists the DMX start addresses, which is what somebody at the rig has to dial in. README.md still lists TODO.md as the backlog."
+  ],
+  "done_when": [
+    "The fixture, split and group tables match the shipped workspaces and a test compares them."
+  ]
+}
