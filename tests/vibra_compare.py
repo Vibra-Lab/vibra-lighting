@@ -2,10 +2,11 @@
 
     .venv/bin/python tests/vibra_compare.py [--descriptions] [--validate]
 
-Exit 0 only when every regenerated workspace hashes to its baseline, every
-`qlctool check` rule finds nothing in it, and - with --validate - headless QLC+
-loads it without a complaint. --descriptions regenerates from the .toml
-descriptions (Task 8 of the show-description plan) instead of the CLI flags.
+Exit 0 only when the installed toolkit is the pinned one, every regenerated
+workspace hashes to its baseline, every `qlctool check` rule finds nothing in
+it, and - with --validate - headless QLC+ loads it without a complaint.
+--descriptions regenerates from the .toml descriptions (Task 8 of the
+show-description plan) instead of the CLI flags.
 
 It runs without conftest, so it names the rig's fixture folder the way conftest
 does: QLCTOOL_FIXTURES, when the caller has not set it, is the repository's.
@@ -14,6 +15,7 @@ does: QLCTOOL_FIXTURES, when the caller has not set it, is the repository's.
 import argparse
 import json
 import os
+import sys
 import tempfile
 from pathlib import Path
 
@@ -22,6 +24,7 @@ from qlctool.fixture_library import FixtureLibrary
 from qlctool.validate_workspace import validate_workspace
 from qlctool.workspace import Workspace
 from rig_root import RIG_ROOT
+from toolkit_drift import toolkit_drift
 from vibra_regen import regenerate_vibra
 
 
@@ -37,7 +40,10 @@ def main(argv: list[str] | None = None) -> int:
         Path(__file__).with_name("vibra_baseline.json").read_text(encoding="utf-8")
     )
     library = FixtureLibrary.load()
-    failed = False
+    drift = toolkit_drift()
+    if drift:
+        print(drift, file=sys.stderr)
+    failed = drift is not None
     with tempfile.TemporaryDirectory() as scratch:
         out_dir = Path(scratch)
         hashes = regenerate_vibra(out_dir, use_descriptions=args.descriptions)
