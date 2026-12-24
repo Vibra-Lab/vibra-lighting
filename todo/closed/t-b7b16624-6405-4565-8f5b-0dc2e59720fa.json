@@ -18,7 +18,7 @@
     "entonces."
   ],
   "closed": "2026-11-01",
-  "result": "Reservas DHCP en el router de casa para las dos interfaces del mini, guardadas en flash; `master=` en /data/desk.conf de la tablet apunta a la reservada.",
+  "result": "Reservas DHCP en el router de casa para las dos interfaces del mini, guardadas en flash; `master=` en /data/desk.conf de la tablet apunta a la reservada (copia anterior en la tablet: desk.conf.bak-20261101). Las direcciones no van en este repositorio: estan en el router y en ese desk.conf.",
   "evidence": [
     "2026-11-01: ipconfig getifaddr en0/en1 devuelve las dos reservadas tras renovar; tablet log 'link ready (linked)' con dmxdesk HEAD c139433 en RAM; QLC+ Vibra launcher escuchando en :9998."
   ]

@@ -19,7 +19,7 @@
   <Capability Min="0" Max="7">No Effect</Capability>
   <Capability Min="8" Max="134">Dimming</Capability>
   <Capability Min="135" Max="239" Preset="StrobeSlowToFast">Strobe from slow to fast</Capability>
-  <Capability Min="240" Max="255">Light on</Capability>
+  <Capability Min="240" Max="255" Preset="ShutterOpen">Light on</Capability>
  </Channel>
  <Channel Name="Red" Preset="IntensityRed"/>
  <Channel Name="Green" Preset="IntensityGreen"/>

@@ -1,0 +1,27 @@
+{
+  "tadu": 2,
+  "id": "t-d193756d-be1b-4bc0-81ce-8feaa147069e",
+  "title": "Mark the IOWA70's Light on range as open",
+  "state": "done",
+  "category": "development-environment",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "Review of 0388e64: without its lamp preset, 240-255 of Audibax-IOWA70.qxf:22 carries no mark that the light is on, so value_shuts reads 240-254 as a closed shutter and qlctool check reports a flash writing 240 as cutting the head."
+  ],
+  "done_when": [
+    "A test asks every strobing shutter in the shipped shows for a value that stays open."
+  ],
+  "closed": "2026-12-24",
+  "result": "Mark the IOWA70's Light on range as open",
+  "evidence": [
+    "240-255 is ShutterOpen; tests/test_definition_open.py fails on the old definition. Pantera.qxw now reports 13 colour scenes that never open the IOWA70, which the check could not see before."
+  ]
+}
