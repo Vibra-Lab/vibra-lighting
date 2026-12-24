@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-c2b3daf2-88eb-4f67-9ba2-a72601807fcf",
+  "title": "Make the operator manual describe the console and pad that ship",
+  "state": "in_progress",
+  "category": "general",
+  "type": "docs",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
+  "notes": [
+    "docs/show-operation.md disagrees with Vibra.qxw (2026-12-24): pad 9 is the vertical smoke and pad 10 the room smoke, pad 16 is free, key C is listed twice, Escape, U and N are missing, and AUTO's members, the energy cycle, the movement cycle and the page contents describe an older build."
+  ],
+  "done_when": [
+    "The prose matches the shipped workspaces and a test compares the key and pad tables with them."
+  ]
+}
