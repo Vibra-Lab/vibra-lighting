@@ -9,9 +9,11 @@ exited 127, and all three shows were reported as loaded.
 import json
 from pathlib import Path
 
+import load_verdict as module
 import pytest
 import vibra_compare
 from load_verdict import load_verdict
+from qlctool.qml_loaded_markers import QML_LOADED_MARKERS
 from rig_root import RIG_ROOT
 
 SHOW = RIG_ROOT / "QLC+ Setups" / "Vibra.qxw"
@@ -33,14 +35,45 @@ def qlcplus(tmp_path, monkeypatch):
     return install
 
 
-def test_a_widgets_build_that_starts_and_stays_up_has_loaded_it(qlcplus):
+def test_a_widgets_build_that_starts_and_stays_up_has_loaded_it(qlcplus, monkeypatch):
+    monkeypatch.setattr(module, "WIDGETS_QUIET_SECONDS", 0.5)
     qlcplus(f"#!/bin/sh\n{BANNER}\nexec sleep 20\n")
     assert load_verdict(SHOW) == (True, "QLC+ loaded it")
 
 
+def test_one_that_is_slow_to_reach_the_workspace_is_still_heard(qlcplus):
+    complaint = 'No fixture definition found for "X" "Y"'
+    qlcplus(f"#!/bin/sh\n{BANNER}\nsleep 2\necho '{complaint}'\nexec sleep 20\n")
+    loaded, words = load_verdict(SHOW)
+    assert not loaded and words.startswith("QLC+ reported 1 problem(s): ") and complaint in words
+
+
+def test_a_qml_build_that_reaches_its_marker_has_loaded_it(qlcplus):
+    qlcplus(f"#!/bin/sh\necho '{QML_LOADED_MARKERS[0]}'\nexec sleep 20\n", name="qlcplus-qml")
+    assert load_verdict(SHOW) == (True, "QLC+ loaded it")
+
+
+def test_the_new_name_of_the_qml_build_is_not_a_pass(qlcplus):
+    qlcplus(f"#!/bin/sh\n{BANNER}\necho 'Unknown option'\nexit 1\n", name="qlcplus5")
+    assert load_verdict(SHOW) == (
+        False,
+        "NOT validated: the pinned qlctool cannot drive qlcplus5",
+    )
+
+
+@pytest.mark.parametrize("error", [RuntimeError("saved patches"), ValueError("bad settings")])
+def test_a_refusal_to_start_is_named(qlcplus, monkeypatch, error):
+    def refuse(*args, **options):
+        raise error
+
+    qlcplus("#!/bin/sh\n")
+    monkeypatch.setattr(module, "validate_workspace", refuse)
+    assert load_verdict(SHOW) == (False, f"NOT validated: {error}")
+
+
 @pytest.mark.parametrize(
     "said, code",
-    [("error while loading shared libraries: libqlcplusengine.so.1", 127), ("Unknown option", 1)],
+    [("error while loading shared libraries: libqlcplusengine.so.1", 127), ("some program version 1", 1)],
 )
 def test_one_that_dies_at_once_has_not(qlcplus, said, code):
     qlcplus(f"#!/bin/sh\necho '{said}'\nexit {code}\n")

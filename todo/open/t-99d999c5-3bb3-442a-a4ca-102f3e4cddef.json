@@ -12,6 +12,7 @@
   "notes": [
     "In v0.2.7 read_until_loaded.py takes any output of a non-QML build as a finished load and validate_workspace.py drops its exit code, so a QLC+ that prints its banner and crashes, or is still logging at the timeout, counts as a clean load. tests/load_verdict.py only asks for the banner, which does not catch those two.",
     "Also there: stop_own_process.py runs pgrep before it kills the child, so without pgrep on the machine QLC+ stays running.",
-    "The fix belongs to spectalive/qlctool, which this repository's unattended runs may not change: fail when exit_code is not None or the log has not settled, with a test. Then pin that release here. Related: t-34559a04, where QLC+ 5.3 started with --nogui may exit the same way."
+    "The fix belongs to spectalive/qlctool, which this repository's unattended runs may not change: fail when exit_code is not None or the log has not settled, with a test. Then pin that release here. Related: t-34559a04, where QLC+ 5.3 started with --nogui may exit the same way.",
+    "A third case, found the same day: the read ends after one second of silence, and between its banner and the workspace the widgets build may print nothing for longer (main.cpp prints the banner before App::startup and loadXML), so it can be killed before it opens the file and count as loaded. tests/load_verdict.py waits 5 seconds instead, and refuses qlcplus5; neither replaces a real end-of-load sign. How long a real start takes is not measured."
   ]
 }
