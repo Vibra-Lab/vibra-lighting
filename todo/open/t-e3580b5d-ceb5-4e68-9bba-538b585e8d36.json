@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-e3580b5d-ceb5-4e68-9bba-538b585e8d36",
+  "title": "Index every document and mark the demo shows as old",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "docs",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "docs/README.md:12-25 leaves out both en-sala audits and the 2026-10-21 lighting review, and says every panel effect was filmed (only 4-21 were). README.md does not mention QLC+ Setups/Demos/, whose Vibra.qxw has the shipped show's name but patches 27 fixtures to DMX 300: no MAC WASH, no vertical fog. The SMC-PAD transcription says the maker's PDF is not here; it is."
+  ],
+  "done_when": [
+    "A test finds every docs/*.md in docs/README.md, and the pages describe the files that are here."
+  ]
+}
