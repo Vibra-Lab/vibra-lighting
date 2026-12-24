@@ -163,7 +163,8 @@ console" below.
   looked like an on/off switch and behaved like a colour pick ("el boton color
   beam parece un on of pero realmente cambia como la rueda", owner), so the
   beams simply follow the rig and key `C` went to the simple colour mode. The
-  wheel's fourteen positions stay as held picks on the CONTROL page.
+  wheel's fifteen positions and its two rainbow spins stay as held picks on the
+  CONTROL page.
 - **A hue that travels reaches the beams through their own rainbow spin.** Both
   rainbows are EFX in RGB mode and an EFX cannot address a wheel, so each
   rainbow button is the EFX plus `Color Beam - Arcoiris (capa)`, which puts the
@@ -341,7 +342,10 @@ steps are Scenes, plus the matrix cycles, go on QLC+'s **Beats** tempo with
 the beat generator set to **Audio**, so a laptop left alone in a venue runs
 its chases on the room's own music (`Vibra-beats.qxw`). An audio input has to
 be picked in QLC+'s Configuration - the device is an application setting, not
-part of the workspace, and with no input selected the beat never ticks. The
+part of the workspace, and with no input selected the beat never ticks. What
+follows the music there is the gobos, the prism, the odd/even ping-pong and the
+matrix cycles. The colour wheels do not: they change every few seconds on the
+clock, as the heads do, and that show has no dial to re-time them. The
 energy cycle stays on the clock everywhere: it measures the night rather than
 the song, and a beat that never arrives must not be able to freeze it.
 
@@ -683,7 +687,7 @@ DeluxeEventos2's chaser - and four strobes.
 The strobes come in two kinds because the rig does. A fixture with a shutter
 strobes itself, and `Strobo ON` / `Strobo OFF` drive it. A labelled strobe
 range is driven inside that range - guessing *within* a labelled channel is
-how a head goes dark mid-set: a MiN Wash puts "Closed" at 1-7. A channel with
+how a head goes dark mid-set: a MiN Wash puts "Closed" at 0-7. A channel with
 no labels at all whose whole job is the strobe - the Vortex PARs' and the
 panels' channel 5 - is driven as a bare speed, because the hand-built show ran
 exactly those channels at 250/255 for years and leaving them out is how

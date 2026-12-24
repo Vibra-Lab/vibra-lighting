@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-8a15a1bc-9150-47cb-a6ed-51579be828cf",
   "title": "Fix the show documents that no longer match the files",
-  "state": "in_progress",
+  "state": "done",
   "category": "development-environment",
   "type": "docs",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "The texts match the shipped files and a test follows every relative link and anchor."
+  ],
+  "closed": "2026-12-24",
+  "result": "Fix the show documents that no longer match the files",
+  "evidence": [
+    "Fixed the dead anchor, the MiN Wash's closed range, the held beam colours, what follows the music in Vibra-beats and the old test count; tests/test_local_links.py follows every local link and anchor."
   ]
 }
