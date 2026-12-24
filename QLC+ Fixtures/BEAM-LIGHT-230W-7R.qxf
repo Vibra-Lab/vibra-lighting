@@ -131,7 +131,7 @@
  <Physical>
   <Bulb Type="Osram Sirius HRI 230W" Lumens="9500" ColourTemperature="8000"/>
   <Dimensions Weight="18.5" Width="390" Height="490" Depth="330"/>
-  <Lens Name="Other" DegreesMin="0" DegreesMax="3.8"/>
+  <Lens Name="Other" DegreesMin="3.8" DegreesMax="3.8"/>
   <Focus Type="Head" PanMax="540" TiltMax="270"/>
   <Technical PowerConsumption="230" DmxConnector="3-pin"/>
  </Physical>

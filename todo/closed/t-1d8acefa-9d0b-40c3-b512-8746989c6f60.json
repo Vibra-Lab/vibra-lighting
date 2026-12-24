@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-1d8acefa-9d0b-40c3-b512-8746989c6f60",
   "title": "Give the 7R and the Mini a fixed lens in their definitions",
-  "state": "in_progress",
+  "state": "done",
   "category": "development-environment",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "Both state the same angle twice and a test refuses a definition that states only the widest one."
+  ],
+  "closed": "2026-12-24",
+  "result": "Give the 7R and the Mini a fixed lens in their definitions",
+  "evidence": [
+    "BEAM-LIGHT-230W-7R.qxf states 3.8-3.8 and LED-Beam-Mini 8-8; tests/test_definition_lens.py fails on both old files and passes on all 11. The three workspaces, the MVR and the desk map do not change."
   ]
 }

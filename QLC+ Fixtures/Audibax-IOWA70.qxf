@@ -16,10 +16,10 @@
  <Channel Name="Pan/Tilt speed" Preset="SpeedPanTiltSlowFast"/>
  <Channel Name="Dimming / Strobe">
   <Group Byte="0">Intensity</Group>
-  <Capability Min="0" Max="7" Preset="LampOff">No Effect</Capability>
-  <Capability Min="8" Max="134" Preset="LampOn">Dimming</Capability>
+  <Capability Min="0" Max="7">No Effect</Capability>
+  <Capability Min="8" Max="134">Dimming</Capability>
   <Capability Min="135" Max="239" Preset="StrobeSlowToFast">Strobe from slow to fast</Capability>
-  <Capability Min="240" Max="255" Preset="LampOn">Light on</Capability>
+  <Capability Min="240" Max="255">Light on</Capability>
  </Channel>
  <Channel Name="Red" Preset="IntensityRed"/>
  <Channel Name="Green" Preset="IntensityGreen"/>
@@ -76,10 +76,10 @@
   <Capability Min="233" Max="255">Sound 8</Capability>
  </Channel>
  <Mode Name="Basic (9 Channels)">
-  <Channel Number="0" ActsOn="2">Pan</Channel>
+  <Channel Number="0">Pan</Channel>
   <Channel Number="1">Tilt</Channel>
   <Channel Number="2">Dimming / Strobe</Channel>
-  <Channel Number="3" ActsOn="8">Red</Channel>
+  <Channel Number="3">Red</Channel>
   <Channel Number="4">Green</Channel>
   <Channel Number="5">Blue</Channel>
   <Channel Number="6">White</Channel>
@@ -87,7 +87,7 @@
   <Channel Number="8">Reset</Channel>
  </Mode>
  <Mode Name="Advanced (14 Channels)">
-  <Channel Number="0" ActsOn="13">Pan</Channel>
+  <Channel Number="0">Pan</Channel>
   <Channel Number="1">Pan fine</Channel>
   <Channel Number="2">Tilt</Channel>
   <Channel Number="3">Tilt fine</Channel>
@@ -104,7 +104,7 @@
  </Mode>
  <Physical>
   <Bulb Type="LED" Lumens="3920" ColourTemperature="4000"/>
-  <Dimensions Weight="3.5" Width="175" Height="235" Depth="175"/>
+  <Dimensions Weight="2.7" Width="175" Height="235" Depth="175"/>
   <Lens Name="Other" DegreesMin="0" DegreesMax="0"/>
   <Focus Type="Fixed" PanMax="540" TiltMax="180"/>
   <Technical PowerConsumption="100" DmxConnector="3-pin"/>

@@ -15,7 +15,7 @@
  <Channel Name="Dimmer" Preset="IntensityDimmer"/>
  <Channel Name="Strobe" Preset="ShutterStrobeSlowFast"/>
  <Mode Name="Default">
-  <Channel Number="0" ActsOn="4">Red</Channel>
+  <Channel Number="0">Red</Channel>
   <Channel Number="1">Green</Channel>
   <Channel Number="2">Blue</Channel>
   <Channel Number="3">Dimmer</Channel>

@@ -74,7 +74,7 @@
  <Physical>
   <Bulb Type="LED" Lumens="0" ColourTemperature="0"/>
   <Dimensions Weight="6.7" Width="310" Height="210" Depth="365"/>
-  <Lens Name="Other" DegreesMin="0" DegreesMax="8"/>
+  <Lens Name="Other" DegreesMin="8" DegreesMax="8"/>
   <Focus Type="Head" PanMax="540" TiltMax="180"/>
   <Technical PowerConsumption="70" DmxConnector="3-pin"/>
  </Physical>
