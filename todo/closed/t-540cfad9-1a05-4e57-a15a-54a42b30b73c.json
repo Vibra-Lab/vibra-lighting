@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-540cfad9-1a05-4e57-a15a-54a42b30b73c",
   "title": "Hold the shipped shows to never writing a lamp or reset channel",
-  "state": "in_progress",
+  "state": "done",
   "category": "development-environment",
   "type": "test",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "A test walks scenes and console faders of the three shows and fails when a maintenance channel is written or a fader drives a pump."
+  ],
+  "closed": "2026-12-24",
+  "result": "Hold the shipped shows to never writing a lamp or reset channel",
+  "evidence": [
+    "tests/test_hazard_channels.py: the three shows are clean, and a scene writing 103 to a 7R's channel 16 or a fader on the AF-150, a vertical or a lamp channel is reported (7 passed)."
   ]
 }
