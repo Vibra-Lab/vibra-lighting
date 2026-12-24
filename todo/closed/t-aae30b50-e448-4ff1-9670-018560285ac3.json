@@ -1,0 +1,27 @@
+{
+  "tadu": 2,
+  "id": "t-aae30b50-e448-4ff1-9670-018560285ac3",
+  "title": "Take host names, mailboxes and home paths out of the public files",
+  "state": "done",
+  "category": "development-environment",
+  "type": "security",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "Review of 441fcb1: the address test missed the ones QLC+ writes in hexadecimal, and task notes, plans and AGENTS.md carried host names, an SSH alias, mailboxes, home folders and the names of other repositories of the owner."
+  ],
+  "done_when": [
+    "A test scans every tracked text file for them."
+  ],
+  "closed": "2026-12-24",
+  "result": "Take host names, mailboxes and home paths out of the public files",
+  "evidence": [
+    "tests/test_no_private_details.py scans every tracked text file; only the three shipped shows wait, for the owner's decision. The old text stays in git history."
+  ]
+}

@@ -11,7 +11,7 @@
     "`git pull`.** Se quito la linea de sesion de 179 mensajes y las menciones a",
     "herramientas de IA de otros 11 (regla del dueño); los arboles no cambian,",
     "todos los SHA desde el 2026-08-25 si. Mini (`~/p/DMX-Fixtures` y el",
-    "worktree `qlctool`) y MacBook (`ssh macbook`, estaba limpio en `f8385ff`,",
+    "worktree `qlctool`) y MacBook (estaba limpio en `f8385ff`,",
     "qlctool reinstalado) ya reseteados. Falta el Mac del show, fuera de red el",
     "2026-09-25 (ni Bonjour ni su IP). Siguiente, cuando este en red:",
     "`git status` (guardar lo local), luego `git fetch origin && git reset",

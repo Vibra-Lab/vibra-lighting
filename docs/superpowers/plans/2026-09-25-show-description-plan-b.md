@@ -50,7 +50,7 @@ Read these before every task. A task that breaks one is not done.
    byte is a failed task: stop, find the cause, do not commit until the owner
    accepts the difference. `tests/test_shipped_deskmap.py` holds
    `QLC+ Setups/Vibra.desk.json` byte-identical the same way.
-2. **Gates, every task, from `/Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool`:**
+2. **Gates, every task, from `~/p/DMX-Fixtures/tools/qlctool`:**
    ```bash
    .venv/bin/python -m pytest tests/ -q
    QLCTOOL_QLCPLUS="/Applications/QLC+ 5.2.2.app/Contents/MacOS/qlcplus-qml" .venv/bin/python tests/vibra_compare.py --validate
@@ -245,8 +245,8 @@ Deleted: `qlctool/checks/own_rule_providers.py` (Task 2),
 Renamed: `qlctool/names/generator_language.py` -> `qlctool/names/default_language.py`
 (Task 12).
 
-All paths below are relative to `/Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool`
-unless they start with the repository root (`/Users/cristiandeluxe/p/DMX-Fixtures`).
+All paths below are relative to `~/p/DMX-Fixtures/tools/qlctool`
+unless they start with the repository root (`~/p/DMX-Fixtures`).
 Sites in existing files are described by content, not line number: line numbers
 drift between tasks.
 
@@ -259,10 +259,10 @@ drift between tasks.
   `qlctool/runs_here.py`, `qlctool/qlcplus_candidates.py`
 - Modify: `qlctool/validate.py` (`qlcplus_binary`)
 - Test: `tests/test_qlcplus_discovery.py`
-- Docs: `/Users/cristiandeluxe/p/DMX-Fixtures/AGENTS.md` (the "QLC+ is not
-  installed" trap), `/Users/cristiandeluxe/p/DMX-Fixtures/TODO.md` (the
+- Docs: `~/p/DMX-Fixtures/AGENTS.md` (the "QLC+ is not
+  installed" trap), `~/p/DMX-Fixtures/TODO.md` (the
   dev-environment item about the 10 skipped tests and the gobo note),
-  `/Users/cristiandeluxe/p/DMX-Fixtures/TODO_LOG.md`
+  `~/p/DMX-Fixtures/TODO_LOG.md`
 
 **Interfaces:**
 - Consumes: nothing new.
@@ -856,7 +856,7 @@ EOF
   `qlctool/read_toolkit_config.py`, `qlctool/toolkit_config_from.py`,
   `qlctool/fixture_dirs.py`, `qlctool/unresolved_fixtures.py`,
   `qlctool/warn_unresolved.py`, `qlctool/library_for.py`,
-  `/Users/cristiandeluxe/p/DMX-Fixtures/qlctool.toml`
+  `~/p/DMX-Fixtures/qlctool.toml`
 - Modify: `qlctool/library.py`, `qlctool/install_plan.py`, `qlctool/cli.py`,
   `qlctool/cmd_deskmap.py`, `qlctool/description/rig_files.py`,
   `qlctool/description/reading/read_rig.py`
@@ -1064,7 +1064,7 @@ Expected: FAIL with `ModuleNotFoundError: No module named 'qlctool.fixture_dirs'
 
 - [ ] **Step 3: Write the configuration units and the repo's config file**
 
-`/Users/cristiandeluxe/p/DMX-Fixtures/qlctool.toml`:
+`~/p/DMX-Fixtures/qlctool.toml`:
 
 ```toml
 # Where qlctool finds this repository's own files (spec step 6). Paths are
@@ -2990,7 +2990,7 @@ def test_a_hand_built_console_is_read_as_spanish():
   `tests/test_load_show_description.py`, `tests/test_generator_literals.py`
 - Create: `tests/test_english_vibra.py`, `tests/test_pseudo_locale.py`
 - Docs: `AGENTS.md`, `tools/qlctool/README.md`, `docs/toolkit.md`,
-  `/Users/cristiandeluxe/p/DMX-Fixtures/TODO.md`, `TODO_LOG.md`
+  `~/p/DMX-Fixtures/TODO.md`, `TODO_LOG.md`
 
 **Interfaces:**
 - Consumes: everything above.

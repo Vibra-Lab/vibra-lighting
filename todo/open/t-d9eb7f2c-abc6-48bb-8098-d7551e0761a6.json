@@ -1,0 +1,16 @@
+{
+  "tadu": 2,
+  "id": "t-d9eb7f2c-abc6-48bb-8098-d7551e0761a6",
+  "title": "Decide whether to drop the network name from the three shipped shows",
+  "state": "pending",
+  "category": "development-environment",
+  "type": "security",
+  "priority": "normal",
+  "kind": "decision",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "Line 12 of Vibra.qxw, Vibra-beats.qxw and Vibra-split.qxw names QLC+ after a private address of the machine that saved them, in hexadecimal. It is only the name QLC+ announces (qmlui/tardis/networkmanager.cpp, defaultName) and its server does not start. Replacing it with QLC+ regenerates stably, but changes the bytes of the three shows, so it needs the owner's yes, new hashes in tests/vibra_baseline.json, and Vibra.desk.json, with the tablet's map, and Vibra.pads.json rebuilt. Recommended: do it with the next regeneration.",
+    "tests/test_no_private_details.py lists the three as WAITING. QLC+ may write the name back when it saves."
+  ]
+}

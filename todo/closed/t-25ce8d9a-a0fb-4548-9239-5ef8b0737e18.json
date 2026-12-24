@@ -22,6 +22,6 @@
   "closed": "2026-12-24",
   "result": "Keep machine addresses out of the backlog",
   "evidence": [
-    "Four task notes no longer carry addresses; tests/test_no_machine_addresses.py scans every tracked text file (2 passed). Earlier commits still hold them: history was not rewritten."
+    "Four task notes no longer carry addresses; tests/test_no_private_details.py (first named test_no_machine_addresses.py) scans every tracked text file (2 passed). Earlier commits still hold them: history was not rewritten."
   ]
 }

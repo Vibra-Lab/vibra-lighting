@@ -9,7 +9,7 @@
   <Engine>
     <InputOutputMap>
       <BeatGenerator BeatType="Disabled" BPM="120"/>
-      <NetworkServer Type="Native" AutoStart="False" Name="QLC+_C0A80138" Password=""/>
+      <NetworkServer Type="Native" AutoStart="False" Name="QLC+" Password=""/>
       <Universe Name="Universe 1" ID="0">
         <Input Plugin="MIDI" Name="None" UID="None" Line="0"/>
         <Output Plugin="DMX USB" Name="None" UID="None" Line="0"/>

@@ -37,7 +37,7 @@ Read these before every task. A task that breaks one is not done.
    must regenerate byte-identical to the Task 1 baseline hashes after every
    task. A changed byte is a failed task: stop, find the cause, and do not
    commit until the difference is explained and accepted by the owner.
-2. **Gates, every task, from `/Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool`:**
+2. **Gates, every task, from `~/p/DMX-Fixtures/tools/qlctool`:**
    ```bash
    .venv/bin/python -m pytest tests/ -q
    .venv/bin/python tests/vibra_compare.py --validate
@@ -168,9 +168,9 @@ Modified: `generate/canonical_show.py`, `generate/live_console.py`,
 `pyproject.toml`, `codeality-py.toml`, tests that imported moved constants,
 `AGENTS.md`, `tools/qlctool/README.md`, `TODO.md`.
 
-All paths below are relative to `/Users/cristiandeluxe/p/DMX-Fixtures` unless
+All paths below are relative to `~/p/DMX-Fixtures` unless
 they start with `qlctool/` or `tests/`, which are relative to
-`/Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool`.
+`~/p/DMX-Fixtures/tools/qlctool`.
 
 ---
 
@@ -208,7 +208,7 @@ for byte, so **the committed files are the baseline**:
 - [ ] **Step 1: Confirm the baseline on this checkout**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures
+cd ~/p/DMX-Fixtures
 git status --short   # must be clean
 shasum -a 256 "QLC+ Setups/Vibra.qxw" "QLC+ Setups/Vibra-beats.qxw" "QLC+ Setups/Vibra-split.qxw"
 ```
@@ -249,7 +249,7 @@ def test_the_three_vibra_workspaces_regenerate_byte_for_byte(tmp_path):
 - [ ] **Step 3: Run it and watch it fail**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_vibra_byte_identity.py -q -n 0
 ```
 Expected: collection error, `FileNotFoundError: ... vibra_baseline.json` (or
@@ -375,7 +375,7 @@ if __name__ == "__main__":
 - [ ] **Step 5: Run the test and the script**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_vibra_byte_identity.py -q -n 0
 .venv/bin/qlctool install --check
 .venv/bin/python tests/vibra_compare.py --validate
@@ -392,7 +392,7 @@ same for the other two, exit 0.
 - [ ] **Step 7: Commit**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures
+cd ~/p/DMX-Fixtures
 git add tools/qlctool/tests/vibra_baseline.json tools/qlctool/tests/vibra_regen.py \
   tools/qlctool/tests/vibra_compare.py tools/qlctool/tests/test_vibra_byte_identity.py
 git commit -m "test(qlctool): pin the three Vibra workspaces to their bytes before the description refactor" \
@@ -495,7 +495,7 @@ def test_the_description_sets_the_console_canvas_and_the_clock():
 - [ ] **Step 2: Run it and watch it fail**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_show_description.py -q -n 0
 ```
 Expected: `ModuleNotFoundError: No module named 'qlctool.vibra'`.
@@ -796,7 +796,7 @@ Tests that imported moved constants:
 - [ ] **Step 5: Run the new test**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_show_description.py -q -n 0
 ```
 Expected: `2 passed`.
@@ -809,7 +809,7 @@ Expected: `2 passed`.
 - [ ] **Step 7: Commit**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures
+cd ~/p/DMX-Fixtures
 git add tools/qlctool/qlctool/description tools/qlctool/qlctool/vibra \
   tools/qlctool/qlctool/generate/canonical_show.py tools/qlctool/qlctool/generate/live_console.py \
   tools/qlctool/tests/test_show_description.py tools/qlctool/tests/test_play_generators.py \
@@ -905,7 +905,7 @@ def test_the_description_palette_colours_the_matrices():
 - [ ] **Step 2: Run them and watch them fail**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_show_description.py -q -n 0
 ```
 Expected: `ModuleNotFoundError: No module named 'qlctool.description.contrast_pairs_of'`.
@@ -1125,7 +1125,7 @@ parameter `palette: Mapping[str, tuple[int, int, int]]` and `PALETTE[colour_name
 - [ ] **Step 5: Run the tests**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_show_description.py -q -n 0
 ```
 Expected: `4 passed`.
@@ -1136,7 +1136,7 @@ Expected: `4 passed`.
 - [ ] **Step 7: Commit**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures
+cd ~/p/DMX-Fixtures
 git add tools/qlctool/qlctool/description tools/qlctool/qlctool/vibra \
   tools/qlctool/qlctool/generate/canonical_show.py tools/qlctool/qlctool/generate/color_banks.py \
   tools/qlctool/qlctool/generate/matrix_effects.py tools/qlctool/qlctool/generate/quad_color_scenes.py \
@@ -1318,7 +1318,7 @@ def test_the_spanish_captions_are_the_console_hits():
 - [ ] **Step 2: Run them and watch them fail**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_names.py tests/test_catalogue_vocabulary.py -q -n 0
 ```
 Expected: `ModuleNotFoundError: No module named 'qlctool.names'`.
@@ -1728,7 +1728,7 @@ def default_names() -> Names:
 - [ ] **Step 5: Run the tests**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_names.py tests/test_catalogue_vocabulary.py -q -n 0
 ```
 Expected: `20 passed` (16 in `test_names.py` with its parametrisations, 4 in the vocabulary file), no failures.
@@ -1739,7 +1739,7 @@ Expected: `20 passed` (16 in `test_names.py` with its parametrisations, 4 in the
 - [ ] **Step 7: Commit**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures
+cd ~/p/DMX-Fixtures
 git add tools/qlctool/qlctool/locales tools/qlctool/qlctool/names tools/qlctool/pyproject.toml \
   tools/qlctool/tests/test_names.py tools/qlctool/tests/test_catalogue_vocabulary.py
 git commit -m "feat(qlctool): English and Spanish name catalogues, resolved by identifier or any spelling" \
@@ -1855,7 +1855,7 @@ def test_build_refuses_an_english_description():
 - [ ] **Step 2: Run them and watch them fail**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_description_identifiers.py -q -n 0
 ```
 Expected: `ModuleNotFoundError: No module named 'qlctool.description.localize_description'`.
@@ -2048,7 +2048,7 @@ then `return identify_description(spoken, default_names())`. Docstring:
 - [ ] **Step 4: Run the tests**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_description_identifiers.py tests/test_show_description.py -q -n 0
 ```
 Expected: all pass.
@@ -2060,7 +2060,7 @@ Expected: all pass.
 - [ ] **Step 6: Commit**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures
+cd ~/p/DMX-Fixtures
 git add tools/qlctool/qlctool/description tools/qlctool/qlctool/names tools/qlctool/qlctool/vibra/description.py \
   tools/qlctool/qlctool/generate/canonical_show.py tools/qlctool/tests/test_description_identifiers.py \
   tools/qlctool/tests/test_show_description.py
@@ -2179,7 +2179,7 @@ def test_a_burst_lasts_what_its_identifier_says(caption, duration):
 - [ ] **Step 2: Run it and watch it fail**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_desk_identifiers.py -q -n 0
 ```
 Expected: `ModuleNotFoundError: No module named 'qlctool.desk_burst_duration'`.
@@ -2444,7 +2444,7 @@ adding imports `from qlctool.desk_burst_identifier import desk_burst_identifier`
 - [ ] **Step 4: Run the desk tests**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_desk_identifiers.py tests/test_deskmap.py tests/test_desk_bursts.py tests/test_shipped_deskmap.py tests/test_check.py -q
 ```
 Expected: all pass - `test_shipped_deskmap.py` proves `Vibra.desk.json` is
@@ -2456,7 +2456,7 @@ still counts 17 findings keyed `humo-ya`, `humo-vert`, `flash`, `rojo`.
 - [ ] **Step 6: Commit**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures
+cd ~/p/DMX-Fixtures
 git add tools/qlctool/qlctool/desk_frame_identifier.py tools/qlctool/qlctool/desk_burst_identifier.py \
   tools/qlctool/qlctool/desk_burst_duration.py tools/qlctool/qlctool/desk_policy.py \
   tools/qlctool/qlctool/desk_burst_sources.py tools/qlctool/qlctool/desk_burst_buttons.py \
@@ -2607,7 +2607,7 @@ def test_an_unknown_pad_is_refused(library):
 - [ ] **Step 2: Run them and watch them fail**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_controllers.py -q -n 0
 ```
 Expected: `ModuleNotFoundError: No module named 'qlctool.checks.pad_bindings'`.
@@ -3055,7 +3055,7 @@ tablet_desk = "qlctool.controllers.tablet_desk_rules:TABLET_DESK_RULES"
 - [ ] **Step 6: Reinstall so the entry points exist, and prove it**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/pip install -e '.[dev]'
 .venv/bin/python -c "from importlib.metadata import entry_points; print(sorted(e.name for e in entry_points(group='qlctool.rules')))"
 ```
@@ -3078,7 +3078,7 @@ weaken a rule to make it pass.
 - [ ] **Step 9: Commit**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures
+cd ~/p/DMX-Fixtures
 git add tools/qlctool/qlctool/description tools/qlctool/qlctool/vibra tools/qlctool/qlctool/controllers \
   tools/qlctool/qlctool/checks/rule_context.py tools/qlctool/qlctool/checks/rule_provider.py \
   tools/qlctool/qlctool/checks/rule_group.py tools/qlctool/qlctool/checks/own_rule_providers.py \
@@ -3492,7 +3492,7 @@ def test_the_three_vibra_descriptions_regenerate_byte_for_byte(tmp_path):
 - [ ] **Step 3: Run them and watch them fail**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_load_show_description.py tests/test_vibra_byte_identity.py -q -n 0
 ```
 Expected: `ModuleNotFoundError: No module named 'qlctool.description.load_show_description'`.
@@ -4184,7 +4184,7 @@ def description_workspace(path: str | Path) -> Path:
 - [ ] **Step 6: Run the tests**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool
+cd ~/p/DMX-Fixtures/tools/qlctool
 .venv/bin/python -m pytest tests/test_load_show_description.py tests/test_vibra_byte_identity.py -q -n 0
 ```
 Expected: all pass.
@@ -4253,7 +4253,7 @@ the indented sub-item:
 - [ ] **Step 10: Commit and push**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures
+cd ~/p/DMX-Fixtures
 git add "QLC+ Setups/vibra.toml" "QLC+ Setups/vibra-beats.toml" "QLC+ Setups/vibra-split.toml" \
   tools/qlctool/qlctool/description tools/qlctool/qlctool/vibra/description.py tools/qlctool/qlctool/cli.py \
   tools/qlctool/tests/test_load_show_description.py tools/qlctool/tests/test_vibra_byte_identity.py \

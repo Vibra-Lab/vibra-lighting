@@ -71,7 +71,7 @@ Every checkout that had the in-repo toolkit and its venv:
   (cd tools && rm -rf qlctool)    # only the ignored venv and caches are left there
   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
   .venv/bin/qlctool install --check
-Machines: the MacBook, the show Mac (vibra-oficina), the Mac mini. The Mac
+Machines: the MacBook, the show Mac, the Mac mini. The Mac
 mini's launcher (spectalive/qlc-launcher, ~/p/qlc-launcher) opens this
 checkout's QLC+ Setups/Vibra.qxw (~/p/vibra-lighting since 2026-09-27; the
 old DMX-Fixtures-qlctool worktree is gone).

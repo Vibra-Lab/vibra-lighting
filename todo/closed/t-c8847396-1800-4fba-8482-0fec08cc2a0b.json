@@ -8,7 +8,7 @@
   "priority": "untriaged",
   "notes": [
     "Owner: \"Haz tu lo de github\". Signed in to the GitHub help portal as",
-    "CristianDeluxe (Orca browser, 1Password TOTP): the old",
+    "CristianDeluxe (Orca browser): the old",
     "`support.github.com/request/username` form is gone (redirects to",
     "`help.github.com`, `/request/username` is a 404), the contact flow offers",
     "only Copilot, Codespaces, Repositories, Education, Sign-in issues and",
@@ -19,7 +19,7 @@
     "release of a username that is already claimed\" (GitHub Username Policy),",
     "both read 2026-09-27. Only a registered VIBRA trademark held by the owner",
     "would reopen it, through the Trademark Policy complaint, not Support. The",
-    "earlier ticket #4644643 (detach the BusiRocket fork) is archived and moot:",
+    "earlier ticket (detach a fork) is archived and moot:",
     "the fork was deleted the same day."
   ],
   "closed": "2026-11-17",

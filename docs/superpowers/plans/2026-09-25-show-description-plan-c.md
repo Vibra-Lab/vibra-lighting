@@ -44,7 +44,7 @@ Read these before every task. A task that breaks one is not done.
    checks this against its frozen copy of the rig; after Task 7 vibra-lighting
    checks it against the pinned `v0.1.0`. A changed byte is a failed task.
 2. **Gates in this repository (Tasks 1-4)**, from
-   `/Users/cristiandeluxe/p/DMX-Fixtures/tools/qlctool`:
+   `~/p/DMX-Fixtures/tools/qlctool`:
    ```bash
    .venv/bin/python -m pytest tests/ -q
    .venv/bin/python tests/vibra_compare.py --validate
@@ -74,12 +74,12 @@ Read these before every task. A task that breaks one is not done.
    workspace, then the generator fix.
 7. **Commits.** English, conventional, stage only the task's paths, no AI
    attribution and no `Claude-Session:` or co-author trailer (owner,
-   2026-09-25), using the existing git identity (`Cristian Deluxe <me@cristiandeluxe.dev>`).
+   2026-09-25), using the existing git identity (the one in `git log`).
    This repository: commit on `main` and push after Tasks 4 and 7. The new
    repository: its own `main`, pushed in Task 6.
 8. **Destructive steps name their target and what protects it.** Task 5 works
-   only in a fresh clone at `/Users/cristiandeluxe/p/qlctool`, never in
-   `/Users/cristiandeluxe/p/DMX-Fixtures`; `git filter-repo` refuses a
+   only in a fresh clone at `~/p/qlctool`, never in
+   `~/p/DMX-Fixtures`; `git filter-repo` refuses a
    non-fresh clone and must not be forced. Task 7 deletes `tools/qlctool` from
    this repository only after the tag exists and installs, and after checking
    `git status --ignored tools/qlctool` for anything not in git (the venv and
@@ -140,7 +140,7 @@ Read these before every task. A task that breaks one is not done.
   `cd tools/qlctool && .venv/bin/qlctool ... "../../QLC+ Setups/..."` become
   `.venv/bin/qlctool ... "QLC+ Setups/..."` from the repository root.
 - C8. *History is not rewritten beyond the path filter.* Commit authors keep
-  their addresses (`info@busirocket.com`, `me@cristiandeluxe.dev`); both are
+  their addresses as they are; both are
   already public in `Vibra-Lab/vibra-lighting`, which is a public repository
   (`gh api repos/Vibra-Lab/vibra-lighting --jq .private` prints `false`).
 - C9. *Licences travel as they are.* The toolkit's code is Apache-2.0 and its
@@ -175,7 +175,7 @@ examples/small-club/                            Task 4  fixtures/, club-patch.qx
 tests/test_small_club_example.py                Task 4
 ```
 
-New repository `/Users/cristiandeluxe/p/qlctool` (Tasks 5-6): the filtered
+New repository `~/p/qlctool` (Tasks 5-6): the filtered
 history plus `tests/data/rig/`, `tests/rig_root.py` (no repo-root fallback),
 README, NOTICE, `pyproject.toml` description, `.github/workflows/quality.yml`.
 
@@ -293,7 +293,7 @@ Expected: `exit 1` (no match).
 
 ```bash
 .venv/bin/python -m pytest tests/ -q
-QLCTOOL_TEST_RIG=/Users/cristiandeluxe/p/DMX-Fixtures .venv/bin/python -m pytest tests/test_vibra_byte_identity.py tests/test_shipped_deskmap.py -q
+QLCTOOL_TEST_RIG=~/p/DMX-Fixtures .venv/bin/python -m pytest tests/test_vibra_byte_identity.py tests/test_shipped_deskmap.py -q
 ```
 
 Expected: the Step 1 count, then both files pass.
@@ -835,7 +835,7 @@ loaded in QLC+, and held byte-identical by a test.
 
 ### Task 5: Cut `spectalive/qlctool` out of a fresh clone, and make it stand alone
 
-**Files (all in `/Users/cristiandeluxe/p/qlctool`, the new clone):**
+**Files (all in `~/p/qlctool`, the new clone):**
 - Create: `tests/data/rig/` (frozen rig), `tests/data/rig/qlctool.toml`
 - Modify: `tests/rig_root.py`, `README.md`, `NOTICE`, `pyproject.toml`,
   `.github/workflows/quality.yml`, docs links
@@ -849,19 +849,19 @@ loaded in QLC+, and held byte-identical by a test.
 - [ ] **Step 1: The fresh clone**
 
 ```bash
-test ! -e /Users/cristiandeluxe/p/qlctool && echo free
-git clone git@github.com:Vibra-Lab/vibra-lighting.git /Users/cristiandeluxe/p/qlctool
-git -C /Users/cristiandeluxe/p/qlctool log --oneline -1
+test ! -e ~/p/qlctool && echo free
+git clone git@github.com:Vibra-Lab/vibra-lighting.git ~/p/qlctool
+git -C ~/p/qlctool log --oneline -1
 ```
 
 Expected: `free`, then the clone, whose head equals this repository's pushed
-`main` (`git -C /Users/cristiandeluxe/p/DMX-Fixtures rev-parse origin/main`).
+`main` (`git -C ~/p/DMX-Fixtures rev-parse origin/main`).
 If the path is not free, stop and ask: never reuse or delete it.
 
 - [ ] **Step 2: Filter the history**
 
 ```bash
-cd /Users/cristiandeluxe/p/qlctool
+cd ~/p/qlctool
 git filter-repo \
   --path tools/qlctool/ \
   --path docs/toolkit.md --path docs/checks.md --path docs/qxw-format.md \
@@ -889,7 +889,7 @@ Copy what the suite reads from vibra-lighting at the commit the clone was
 taken from:
 
 ```bash
-SRC=/Users/cristiandeluxe/p/DMX-Fixtures
+SRC=~/p/DMX-Fixtures
 RIG=tests/data/rig
 mkdir -p "$RIG/QLC+ Setups"
 cp -R "$SRC/QLC+ Fixtures" "$SRC/QLC+ InputProfiles" "$RIG/"
@@ -964,7 +964,7 @@ vibra-lighting; ruling C6).
 - [ ] **Step 5: Verify the repository stands alone**
 
 ```bash
-cd /Users/cristiandeluxe/p/qlctool
+cd ~/p/qlctool
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 .venv/bin/python -m pytest tests/ -q
 .venv/bin/python tests/vibra_compare.py --validate
@@ -993,9 +993,9 @@ MSG
 git log --format='%an <%ae>' -1
 ```
 
-Expected: the author line is `Cristian Deluxe <me@cristiandeluxe.dev>`; if the
+Expected: the author line is the one in `git log`; if the
 clone has no local identity, set it with `git config user.name "Cristian Deluxe"`
-and `git config user.email me@cristiandeluxe.dev` in this repository only,
+and `git config user.email` with that line's address in this repository only,
 and amend.
 
 ---
@@ -1022,7 +1022,7 @@ exists, stop and ask the owner: never push into an existing repository.
 - [ ] **Step 2: Create and push**
 
 ```bash
-cd /Users/cristiandeluxe/p/qlctool
+cd ~/p/qlctool
 gh repo create spectalive/qlctool --public \
   --description "Generate, check and validate QLC+ lighting shows from a patched workspace and a TOML description" \
   --source . --remote origin --push
@@ -1066,7 +1066,7 @@ Report its state; a red run is a finding for `TODO.md` in the new repository
 
 ### Task 7: vibra-lighting depends on `v0.1.0`
 
-**Files (in `/Users/cristiandeluxe/p/DMX-Fixtures`):**
+**Files (in `~/p/DMX-Fixtures`):**
 - Create: `requirements.txt`, `pytest.ini`, `tests/` (`rig_root.py`,
   `conftest.py`, `vibra_baseline.json`, `vibra_regen.py`, `vibra_compare.py`,
   `test_vibra_byte_identity.py`, `test_shipped_deskmap.py`,
@@ -1089,7 +1089,7 @@ Report its state; a red run is a finding for `TODO.md` in the new repository
 - [ ] **Step 1: Move the show's own tests out before anything is deleted**
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures
+cd ~/p/DMX-Fixtures
 mkdir -p tests
 for f in rig_root.py conftest.py vibra_baseline.json vibra_regen.py vibra_compare.py \
          test_vibra_byte_identity.py test_shipped_deskmap.py test_input_profile.py \
@@ -1146,7 +1146,7 @@ git status --ignored --short tools/qlctool | grep -v "^!! tools/qlctool/\(.venv\
 
 Expected: no output (nothing ignored besides the venv and caches). If
 anything else is listed, copy it to
-`/private/tmp/claude-501/-Users-cristiandeluxe-p-DMX-Fixtures/<session>/scratchpad/qlctool-leftovers/`
+`<scratchpad>/qlctool-leftovers/`
 and report it before deleting. Then check nothing runs from the old venv
 (`pgrep -fl "tools/qlctool/.venv"` prints nothing; the Mac mini launcher
 runs its own worktree on another machine, see Step 5), and:
@@ -1199,7 +1199,7 @@ Every checkout that had tools/qlctool/.venv:
   rm -rf tools/qlctool            # only the ignored venv and caches are left there
   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
   .venv/bin/qlctool install --check
-Machines: this MacBook; the show Mac (vibra-oficina); the Mac mini, whose
+Machines: this MacBook; the show Mac; the Mac mini, whose
 qlc-launcher runs a qlctool worktree of its own - point the launcher at the
 repo-root .venv or reinstall its worktree from the tag.
 Changing the toolkit: work in spectalive/qlctool, tag a release, bump the tag

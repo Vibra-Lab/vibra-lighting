@@ -14,7 +14,7 @@
     "every checkout installs it from `requirements.txt` into a repo-root",
     "`.venv`. Done on the Mac mini and on the MacBook (both on `v0.1.3`, 30",
     "passed, `install --check` 0). Next: the steps in AGENTS.md \"Reinstalling",
-    "after the extraction\" on the show Mac (`vibra-oficina`, off the network on",
+    "after the extraction\" on the show Mac (off the network on",
     "2026-09-25: no Bonjour, its address silent). The Mac mini's launcher",
     "(spectalive/qlc-launcher in `~/p/qlc-launcher` since 2026-09-26) opens",
     "`~/p/vibra-lighting/QLC+ Setups/Vibra.qxw` since 2026-09-27 (checkout",

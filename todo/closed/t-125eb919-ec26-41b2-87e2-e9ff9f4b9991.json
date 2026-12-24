@@ -8,14 +8,10 @@
   "priority": "untriaged",
   "notes": [
     "\"haz lo del resto de repos\". Transferred with `gh api -X POST",
-    "repos/<owner>/<repo>/transfer -f new_owner=Vibra-Lab`: `vibra-contratos`",
-    "(from BusiRocket), `contratos` (archived VIBRA contract generator),",
-    "`Attendize` (public ticketing fork), `DJCenterDeluxe` and `djplayerdeluxe`",
-    "(all from CristianDeluxe); each answers at `Vibra-Lab/<name>`, and the local",
-    "clones in `~/p` (`contratos`, `attendize`, `DJCenterDeluxe`,",
-    "`djplayerdeluxe`) point there. Left out on purpose: `BusiRocket/dj-rocket-ui`",
-    "(the DJ-Rocket product, which has its own `DJ-Rocket` org) and `Contratica`",
-    "(own org). `tieneslavibra` could not move (open in `TODO.md`)."
+    "repos/<owner>/<repo>/transfer -f new_owner=Vibra-Lab`: five music and",
+    "events repositories of the owner; each answers at `Vibra-Lab/<name>`, and the",
+    "local clones in `~/p` point there. Left out on purpose: two products that have",
+    "their own org. One more could not move that day (it did on 2026-09-27)."
   ],
   "closed": "2026-11-17",
   "result": "2026-09-26 - **Music and events repos moved to `Vibra-Lab`.** Owner:",

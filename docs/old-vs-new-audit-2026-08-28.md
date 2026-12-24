@@ -261,28 +261,28 @@ Executed results:
 Run the inventory check from the repository so the stored relative path labels remain reproducible:
 
 ```bash
-cd /Users/cristiandeluxe/p/DMX-Fixtures
+cd ~/p/DMX-Fixtures
 PYTHONDONTWRITEBYTECODE=1 python3 \
-  '/private/tmp/claude-501/-Users-cristiandeluxe-p-DMX-Fixtures/7643e44f-f8c2-4969-bc29-f57febaa6684/scratchpad/semantic_inventory.py' \
+  '<scratchpad>/semantic_inventory.py' \
   'QLC+ Setups/DeluxeEventos2.qxw' \
   'QLC+ Setups/DeluxeEventos2_qlc4143.qxw' \
   'QLC+ Setups/DeluxeEventos2_qlcv5.qxw' \
   'QLC+ Setups/Vibra.qxw' \
   'QLC+ Setups/Vibra-beats.qxw' \
   'QLC+ Setups/Vibra-split.qxw' \
-  > '/private/tmp/claude-501/-Users-cristiandeluxe-p-DMX-Fixtures/7643e44f-f8c2-4969-bc29-f57febaa6684/scratchpad/inventory.recheck.json'
+  > '<scratchpad>/inventory.recheck.json'
 
 cmp \
-  '/private/tmp/claude-501/-Users-cristiandeluxe-p-DMX-Fixtures/7643e44f-f8c2-4969-bc29-f57febaa6684/scratchpad/inventory.json' \
-  '/private/tmp/claude-501/-Users-cristiandeluxe-p-DMX-Fixtures/7643e44f-f8c2-4969-bc29-f57febaa6684/scratchpad/inventory.recheck.json'
+  '<scratchpad>/inventory.json' \
+  '<scratchpad>/inventory.recheck.json'
 ```
 
 The focused scene, colour, and function-graph evidence is reproducible from the scratchpad with:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 audit_details.py inventory.json \
-  '/Users/cristiandeluxe/p/DMX-Fixtures/QLC+ Setups/DeluxeEventos2.qxw' \
-  '/Users/cristiandeluxe/p/DMX-Fixtures/QLC+ Setups/Vibra-split.qxw' \
+  '~/p/DMX-Fixtures/QLC+ Setups/DeluxeEventos2.qxw' \
+  '~/p/DMX-Fixtures/QLC+ Setups/Vibra-split.qxw' \
   > audit-details.recheck.json
 
 cmp audit-details.json audit-details.recheck.json
@@ -292,11 +292,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 compare_scenes.py inventory.json 0 5 \
 cmp scene-matches.json scene-matches.recheck.json
 
 PYTHONDONTWRITEBYTECODE=1 python3 color_coverage.py \
-  '/Users/cristiandeluxe/p/DMX-Fixtures' \
-  '/Users/cristiandeluxe/p/DMX-Fixtures/QLC+ Setups/DeluxeEventos2.qxw' \
-  '/Users/cristiandeluxe/p/DMX-Fixtures/QLC+ Setups/Vibra.qxw' \
-  '/Users/cristiandeluxe/p/DMX-Fixtures/QLC+ Setups/Vibra-beats.qxw' \
-  '/Users/cristiandeluxe/p/DMX-Fixtures/QLC+ Setups/Vibra-split.qxw' \
+  '~/p/DMX-Fixtures' \
+  '~/p/DMX-Fixtures/QLC+ Setups/DeluxeEventos2.qxw' \
+  '~/p/DMX-Fixtures/QLC+ Setups/Vibra.qxw' \
+  '~/p/DMX-Fixtures/QLC+ Setups/Vibra-beats.qxw' \
+  '~/p/DMX-Fixtures/QLC+ Setups/Vibra-split.qxw' \
   > color-coverage.recheck.json
 cmp color-coverage.json color-coverage.recheck.json
 ```

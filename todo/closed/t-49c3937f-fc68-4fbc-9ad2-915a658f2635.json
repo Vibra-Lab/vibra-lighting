@@ -7,9 +7,9 @@
   "type": "untriaged",
   "priority": "untriaged",
   "notes": [
-    "de Orca con `me@cristiandeluxe.dev` (verificado; hCaptcha lo resolvio el",
+    "de Orca con el correo del dueño (verificado; hCaptcha lo resolvio el",
     "dueño), handle propio probado por el TXT `_atproto.spectalive.com` =",
-    "`did=did:plc:kgphqczajrhzs7mpetwuf76v` (zona BusiRocket, via el MCP de",
+    "`did=did:plc:kgphqczajrhzs7mpetwuf76v` (via el MCP de",
     "Cloudflare); plc.directory devuelve `at://spectalive.com`. Credenciales en el",
     "access-map del brain."
   ],
