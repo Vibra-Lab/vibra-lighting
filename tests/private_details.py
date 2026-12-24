@@ -12,9 +12,18 @@ _KINDS = {
         r"|QLC\+_[0-9a-f]{8}\b",
         re.I,
     ),
-    "host name": re.compile(r"\b[\w-]+\.(?:local|ts\.net)\b(?!/)", re.I),
-    "home folder": re.compile(r"/(?:Users|home)/(?!Shared\b|runner\b|user\b)[a-z][\w.-]*", re.I),
+    # Not `settings.local.json` nor `threading.local()`.
+    "host name": re.compile(r"\b[\w-]+\.(?:local|lan|internal|ts\.net)\b(?!\.\w|\()", re.I),
+    "home folder": re.compile(
+        r"/(?:Users|home)/(?!(?:Shared|runner|user)(?![\w.-]))[a-z][\w.-]*", re.I
+    ),
     "e-mail address": re.compile(r"\b(?!git@)[\w.+-]+@[a-z\d-]+\.[a-z]{2,}", re.I),
+    "secret": re.compile(
+        r"\bgh[pousr]_\w{20}|\bgithub_pat_\w{20}|\bAKIA[0-9A-Z]{16}\b"
+        r"|\bsk-[\w-]{20}|PRIVATE KEY[-]{5}"
+    ),
+    "session link": re.compile(r"claude\.ai/code/session_\w"),
+    "order number": re.compile(r"\border\W+(?:number\W+)?\d{10,}", re.I),
 }
 
 

@@ -236,7 +236,7 @@ drawn where the plot puts it; it just does not emit.
 ### Two pixel panels were missing from the patch
 
 There are four HYULIGHTS WX-60WPS-48PARTITION on the front truss and the patch
-had two. AliExpress order `3040390036254050`, 2024-08-22, says
+had two. The AliExpress order of 2024-08-22 says
 `WX-60WPS-48PARTITION x4` for 88,69 € - four were bought. The other two are now
 patched at DMX 301 and 309, continuing the universe, as fixtures 27 and 28.
 
@@ -517,8 +517,8 @@ step as for the other seven. Worth sending upstream.
 
 ### Where the beams came from
 
-The four beams were bought on AliExpress on **2024-08-20**, order
-`3040202209874050`, four units for **1.070,34 €** (~267 € each). The listing is
+The four beams were bought on AliExpress on **2024-08-20**,
+four units for **1.070,34 €** (~267 € each). The listing is
 `Haz de luz de escenario 7R ... 1PCS 230W 7R Beam`, and it has since been
 delisted; its product image survives at
 `https://ae01.alicdn.com/kf/S213c94a06db2438db482281ea8adc4089.jpg` and shows a

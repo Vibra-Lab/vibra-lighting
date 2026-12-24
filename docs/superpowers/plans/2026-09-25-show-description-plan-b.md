@@ -92,7 +92,7 @@ Read these before every task. A task that breaks one is not done.
    in `git log --oneline -20` (`feat(qlctool): ...`, `refactor(qlctool): ...`,
    `test(qlctool): ...`, `docs(...): ...`), stage only the task's paths, no AI
    attribution in subject or body, every message ending with the line
-   `Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw`.
+   `Claude-Session: <session link>`.
    After Task 12, push `main` to `origin` (finished, verified work is pushed).
 8. **Never hand-edit a `Vibra*.qxw`**, and never write regenerated output over
    the shipped files: every regeneration goes to a temp dir
@@ -564,7 +564,7 @@ The fixed binary list missed "QLC+ 5.2.2.app", so ten validation tests
 skipped on a machine that had QLC+ installed. The x86_64-only 4.13.1 bundle
 is skipped on arm64 without Rosetta.
 
-Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw
+Claude-Session: <session link>
 EOF
 )"
 ```
@@ -842,7 +842,7 @@ rule_held_column takes the bounded latches as an argument, the tablet desk
 provider supplies them, and the toolkit's own provider names are read from
 pyproject.toml instead of being spelled inside checks/.
 
-Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw
+Claude-Session: <session link>
 EOF
 )"
 ```
@@ -1419,7 +1419,7 @@ A qlctool.toml found by walking up, QLCTOOL_FIXTURES, a description's
 [rig] fixtures and --fixtures replace library.REPO_ROOT, and a patched
 fixture with no definition is now a warning instead of a silent skip.
 
-Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw
+Claude-Session: <session link>
 EOF
 )"
 ```
@@ -1753,7 +1753,7 @@ Names.render fills a catalogue value's fields, template_affixes gives the
 text around them, overrides must keep the fields, and six empty sections
 are ready for the generator's own vocabulary.
 
-Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw
+Claude-Session: <session link>
 ```
 
 (From here on, commit messages are given as a `text` block: pass it with
@@ -2006,7 +2006,7 @@ touched files; stage exactly the files under **Files**; commit:
 ```text
 refactor(qlctool): colour, pixel and panel generators name through the catalogue
 
-Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw
+Claude-Session: <session link>
 ```
 
 ---
@@ -2250,7 +2250,7 @@ commit:
 ```text
 refactor(qlctool): movement, wheel, intensity and smoke generators name through the catalogue
 
-Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw
+Claude-Session: <session link>
 ```
 
 ---
@@ -3233,7 +3233,7 @@ the JUGAR page and the desk map write now comes from the catalogue. An
 English Vibra builds, passes check_workspace with no finding and loads in
 QLC+, and a pseudo-locale build leaks no Spanish catalogue word.
 
-Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw
+Claude-Session: <session link>
 ```
 
 Then `git pull --rebase origin main` and `git push origin main`.

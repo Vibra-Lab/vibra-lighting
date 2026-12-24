@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-5dad9cd9-34e9-4ed6-b1a4-6ab6aba4c327",
   "title": "Take order numbers and session links out of the public files",
-  "state": "in_progress",
+  "state": "done",
   "category": "development-environment",
   "type": "security",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "They are gone and tests/private_details.py sees those forms."
+  ],
+  "closed": "2026-12-24",
+  "result": "Take order numbers and session links out of the public files",
+  "evidence": [
+    "Order numbers and session links are gone; tests/test_no_private_details.py covers those kinds, tokens and the missed host and home forms, and allows only the one known name on the lines that wait. A bare name such as an SSH alias is not something a pattern can know."
   ]
 }

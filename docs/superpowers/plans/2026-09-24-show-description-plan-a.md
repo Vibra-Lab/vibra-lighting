@@ -78,7 +78,7 @@ Read these before every task. A task that breaks one is not done.
    `git log --oneline -20` (`feat(qlctool): ...`, `refactor(qlctool): ...`,
    `test(qlctool): ...`), stage only the task's paths, no AI attribution in
    subject or body, and every message ends with the line
-   `Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw`.
+   `Claude-Session: <session link>`.
    Commit on `main`. After Task 8, push `main` to `origin` (AGENTS.md: finished,
    verified work is pushed).
 7. **Never hand-edit a `Vibra*.qxw`**, and never write regenerated output over
@@ -397,7 +397,7 @@ git add tools/qlctool/tests/vibra_baseline.json tools/qlctool/tests/vibra_regen.
   tools/qlctool/tests/vibra_compare.py tools/qlctool/tests/test_vibra_byte_identity.py
 git commit -m "test(qlctool): pin the three Vibra workspaces to their bytes before the description refactor" \
   -m "The refactor that moves the show's tables into a description must not change a byte of Vibra.qxw, Vibra-beats.qxw or Vibra-split.qxw. The baseline is the committed files, which the AGENTS.md recipe reproduces exactly; tests/vibra_compare.py regenerates, compares, checks and optionally validates them." \
-  -m "Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw"
+  -m "Claude-Session: <session link>"
 ```
 
 ---
@@ -818,7 +818,7 @@ git add tools/qlctool/qlctool/description tools/qlctool/qlctool/vibra \
   tools/qlctool/codeality-py.toml
 git commit -m "refactor(qlctool): hold the show's timing, tuning and console in a ShowDescription" \
   -m "The constants canonical_show.py hard-coded for Vibra - the energy levels, beat timings, BPM, beam focus, prism spin, flash strobe speeds, talk white, keys, held functions, canvas and curated matrices - move verbatim into qlctool/vibra/ and reach the generator through a ShowDescription whose default is vibra_description(). The three Vibra workspaces regenerate byte for byte." \
-  -m "Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw"
+  -m "Claude-Session: <session link>"
 ```
 
 ---
@@ -1144,7 +1144,7 @@ git add tools/qlctool/qlctool/description tools/qlctool/qlctool/vibra \
   tools/qlctool/tests/test_show_description.py tools/qlctool/codeality-py.toml
 git commit -m "refactor(qlctool): pass the description's colours to every generator that read the palette" \
   -m "Palette, primaries, simple colours, white, the analogous, key-split and complementary pairs and the matrix colours become ShowDescription.colours. The colour banks, curated matrices, four-colour deal, unison wheels, console swatches and colour hits take them as arguments instead of importing the Vibra tables, which stay as the defaults for the standalone commands." \
-  -m "Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw"
+  -m "Claude-Session: <session link>"
 ```
 
 ---
@@ -1744,7 +1744,7 @@ git add tools/qlctool/qlctool/locales tools/qlctool/qlctool/names tools/qlctool/
   tools/qlctool/tests/test_names.py tools/qlctool/tests/test_catalogue_vocabulary.py
 git commit -m "feat(qlctool): English and Spanish name catalogues, resolved by identifier or any spelling" \
   -m "qlctool/locales/{en,es}.toml give every colour, function, console frame and desk caption the generator names a stable snake-case identifier. Names resolves an identifier or any shipped spelling, case-insensitively, answers in the show's language, applies a show's overrides, and refuses unknown or ambiguous names with the candidates. A test pins the Spanish catalogue to the strings the generator writes today." \
-  -m "Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw"
+  -m "Claude-Session: <session link>"
 ```
 
 ---
@@ -2066,7 +2066,7 @@ git add tools/qlctool/qlctool/description tools/qlctool/qlctool/names tools/qlct
   tools/qlctool/tests/test_show_description.py
 git commit -m "refactor(qlctool): describe Vibra by identifier and localise it at the build" \
   -m "vibra_description() names its colours and functions by catalogue identifier; build_canonical_show localises the description into the show language's display names before any generator runs. The generators still spell their own names in Spanish, so any other vocabulary is refused with an explicit error until that migration lands." \
-  -m "Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw"
+  -m "Claude-Session: <session link>"
 ```
 
 ---
@@ -2466,7 +2466,7 @@ git add tools/qlctool/qlctool/desk_frame_identifier.py tools/qlctool/qlctool/des
   tools/qlctool/tests/test_deskmap.py tools/qlctool/tests/test_desk_bursts.py
 git commit -m "refactor(qlctool): the desk finds frames and bursts by identifier" \
   -m "desk_policy placed widgets by comparing frame captions with the console's Spanish constants, and keyed burst durations and notes by slugs of Spanish captions. Frames now resolve to catalogue identifiers in any shipped language, and BURST_MS and the burst notes are keyed by identifier. The tablet's control keys stay slugs, so Vibra.desk.json is rebuilt byte for byte." \
-  -m "Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw"
+  -m "Claude-Session: <session link>"
 ```
 
 ---
@@ -3090,7 +3090,7 @@ git add tools/qlctool/qlctool/description tools/qlctool/qlctool/vibra tools/qlct
   tools/qlctool/pyproject.toml tools/qlctool/codeality-py.toml tools/qlctool/tests/test_controllers.py
 git commit -m "feat(qlctool): controllers are optional profiles, their checks a rule-provider registry" \
   -m "The SMC-PAD becomes a MidiPadProfile and the tablet desk a switch, both applied only when a description asks for them. Their checks leave checks/run.py and return as RuleProviders under the qlctool.rules entry points, run only where they apply; a missing own provider is an error, because a desk check that silently stops running looks like a clean desk. Vibra keeps both, byte for byte." \
-  -m "Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw"
+  -m "Claude-Session: <session link>"
 ```
 
 ---
@@ -4260,7 +4260,7 @@ git add "QLC+ Setups/vibra.toml" "QLC+ Setups/vibra-beats.toml" "QLC+ Setups/vib
   tools/qlctool/tests/vibra_baseline.json AGENTS.md tools/qlctool/README.md TODO.md
 git commit -m "feat(qlctool): newshow --description, and Vibra written as three descriptions" \
   -m "load_show_description reads a show description with tomllib, resolves every name through the catalogues in any shipped language, and refuses a matrix group the patch does not have, the way a stage plot refuses a fixture it cannot place. vibra.toml, vibra-beats.toml and vibra-split.toml hold today's values exactly and regenerate the three workspaces byte for byte." \
-  -m "Claude-Session: https://claude.ai/code/session_012XuQbe2HPjWjZHsRx4HjVw"
+  -m "Claude-Session: <session link>"
 git pull --rebase origin main
 git push origin main
 ```

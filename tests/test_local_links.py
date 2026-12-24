@@ -49,7 +49,8 @@ def broken_links(page: str, folder: str, itself: str, paths: set[str]) -> list[s
                 continue
             text = (ROOT / linked).read_text(encoding="utf-8") if linked.endswith(".md") else ""
         # `#L3` is a line number: of any other file, or of a page shown as text.
-        if anchor and "?plain=1" not in target and (not name or linked.endswith(".md")) and anchor not in markdown_anchors(text):
+        shown = "?plain=1" not in target and (not name or linked.endswith(".md"))
+        if anchor and shown and anchor not in markdown_anchors(text):
             broken.append(target)
     return broken
 

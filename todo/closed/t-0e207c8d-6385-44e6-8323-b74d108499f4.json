@@ -16,7 +16,7 @@
     "`install.py --workspace --qlcplus --name`; the app bookmarks the launcher",
     "checkout and the workspace's folder (a file bookmark cannot follow a `.qxw`",
     "that git replaced once its folder has moved). Defaults keep the name, the",
-    "bundle id `com.busirocket.qlc-vibra` and the state folder. Launcher tests:",
+    "bundle id and the state folder. Launcher tests:",
     "27 unit tests (7 new) and the bookmark check pass. On the mini the old",
     "`QLC+ Vibra.app` and `Repository.bookmark` were kept in the round's",
     "scratchpad, the app reinstalled from `~/p/qlc-launcher` for",

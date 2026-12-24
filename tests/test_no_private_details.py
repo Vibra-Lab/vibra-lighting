@@ -6,6 +6,7 @@ QLC+ writes in hexadecimal, host names, home folders and mailboxes.
 docs/superpowers/ is held to it too: a dated plan is as readable as anything.
 """
 
+import re
 import subprocess
 from pathlib import Path
 
@@ -32,7 +33,14 @@ WAITING = {f"QLC+ Setups/{show}.qxw:12" for show in ("Vibra", "Vibra-beats", "Vi
         (('Name="QLC+', '_0A000007"'), "address"),
         (("ssh some-mac", ".local"), "host name"),
         (("cd /Users", "/somebody/p"), "home folder"),
+        (("smb://some-mac", ".local/share"), "host name"),
+        (("some-mac", ".lan"), "host name"),
+        (("cd /home", "/user-name/p"), "home folder"),
         (("somebody", "@example.com"), "e-mail address"),
+        (("token ghp", "_0123456789abcdefghij"), "secret"),
+        (("-----BEGIN PRIVATE", " KEY-----"), "secret"),
+        (("claude.ai/code", "/session_01"), "session link"),
+        (("AliExpress order `30", "00000000000000`"), "order number"),
     ],
 )
 def test_a_private_detail_is_seen(parts, kind):
@@ -47,6 +55,7 @@ def test_a_private_detail_is_seen(parts, kind):
         "~/Library/Application Support/QLC+/Fixtures",
         "/root/.local/bin/tool",
         'Name="QLC+"',
+        "/home/user/vibra-lighting, .claude/settings.local.json, threading.local()",
     ],
 )
 def test_an_ordinary_line_is_left_alone(line):
@@ -54,6 +63,25 @@ def test_an_ordinary_line_is_left_alone(line):
 
 
 def test_no_tracked_text_file_carries_one():
+    found = scan()
+    new = {where: kinds for where, kinds in found.items() if where not in WAITING}
+    assert not new, f"private details in this public repository: {new}"
+    assert set(found) == WAITING, "cleaned: take it out of WAITING"
+
+
+@pytest.mark.parametrize("where", sorted(WAITING))
+def test_what_waits_is_that_one_name_and_nothing_else(where):
+    name, number = where.rsplit(":", 1)
+    line = (ROOT / name).read_text(encoding="utf-8").splitlines()[int(number) - 1]
+    assert private_details(without_the_name(line)) == []
+
+
+def without_the_name(line: str) -> str:
+    return re.sub(r'Name="QLC\+_[0-9A-F]{8}"', "", line, count=1)
+
+
+def scan() -> dict[str, list[str]]:
+    """Where, and of what kind. The text stays in here, out of a failing test's locals."""
     listed = subprocess.run(
         ["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True
     )
@@ -68,6 +96,4 @@ def test_no_tracked_text_file_carries_one():
         for number, line in enumerate(data.decode("utf-8", "replace").splitlines(), 1):
             if kinds := private_details(line):
                 found[f"{name}:{number}"] = kinds
-    new = {where: kinds for where, kinds in found.items() if where not in WAITING}
-    assert not new, f"private details in this public repository: {new}"
-    assert set(found) == WAITING, "cleaned: take it out of WAITING"
+    return found
