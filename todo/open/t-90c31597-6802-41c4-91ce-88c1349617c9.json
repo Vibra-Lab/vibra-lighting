@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-90c31597-6802-41c4-91ce-88c1349617c9",
+  "title": "Say so when the installed qlctool is not the pinned release",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
+  "notes": [
+    "A checkout whose .venv kept v0.2.0 under a v0.2.7 pin failed three tests with unrelated-looking errors, and newshow run from it writes an old show without a word (2026-12-24)."
+  ],
+  "done_when": [
+    "The suite and tests/vibra_compare.py both name the installed and the pinned tag and the command that fixes it."
+  ]
+}

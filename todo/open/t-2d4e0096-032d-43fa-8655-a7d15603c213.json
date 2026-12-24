@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-2d4e0096-032d-43fa-8655-a7d15603c213",
+  "title": "Prove the shipped Vibra-split.mvr is the export of Vibra-split.qxw",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
+  "notes": [
+    "The tablet map and the pad palette are pinned to their workspace; the MVR the 3D viewer reads is not, so moving a fixture would leave it stale unnoticed (2026-12-24). Two exports differ only in a layer uuid and the revision date."
+  ],
+  "done_when": [
+    "A test re-exports the MVR and fails on any other difference."
+  ]
+}

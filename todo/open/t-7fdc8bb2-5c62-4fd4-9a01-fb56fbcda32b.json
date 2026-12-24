@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-7fdc8bb2-5c62-4fd4-9a01-fb56fbcda32b",
+  "title": "Point the toolkit links and version notes at the pinned release",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "docs",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
+  "notes": [
+    "AGENTS.md and docs/ still name and link qlctool v0.1.0 while requirements.txt pins v0.2.7 (2026-12-24)."
+  ],
+  "done_when": [
+    "Links follow the pin and a test fails when they fall behind."
+  ]
+}
