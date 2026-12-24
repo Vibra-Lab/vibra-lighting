@@ -53,3 +53,47 @@ def test_a_fader_on_a_pump_or_a_lamp_is_seen(fixture, channel):
     etree.SubElement(level, level[0].tag, Fixture=str(fixture)).text = str(channel)
     (offence,) = hazard_writes(workspace, FixtureLibrary.load())
     assert offence.startswith("fader ") and offence.endswith(f"channel {channel + 1}")
+
+
+@pytest.mark.parametrize("tag, value", [("Mode", "16-channel"), ("Model", "Another 7R")])
+def test_a_head_nobody_can_read_is_not_called_safe(tag, value):
+    workspace = load("Vibra.qxw")
+    head = next(f for f in iter_local(workspace.root, "Fixture") if len(f) and f[3].text == str(BEAM))
+    next(iter_local(head, tag)).text = value
+    with pytest.raises(AssertionError, match="no definition for"):
+        hazard_writes(workspace, FixtureLibrary.load())
+
+
+@pytest.mark.parametrize("fixture, channel", [(AF150, 0), (BEAM, 15)])
+def test_a_channel_group_on_a_pump_or_a_lamp_is_seen(fixture, channel):
+    workspace = load("Vibra.qxw")
+    next(iter_local(workspace.root, "ChannelsGroup")).text += f",{fixture},{channel}"
+    (offence,) = hazard_writes(workspace, FixtureLibrary.load())
+    assert offence.startswith("channel group ")
+
+
+def test_an_audio_bar_on_a_pump_is_seen():
+    workspace = load("Vibra.qxw")
+    bar = next(iter_local(workspace.root, "SpectrumBar"))
+    etree.SubElement(bar, bar.tag.replace("SpectrumBar", "DMXChannels")).text = f"{AF150},0"
+    (offence,) = hazard_writes(workspace, FixtureLibrary.load())
+    assert offence.startswith("audio bar ")
+
+
+def test_a_fader_that_plays_the_smoke_is_seen():
+    workspace = load("Vibra.qxw")
+    smoke = next(
+        function.attrib["ID"]
+        for function in iter_local(workspace.root, "Function")
+        for written in iter_local(function, "FixtureVal")
+        if written.attrib["ID"] == str(AF150) and written.text == "0,255"
+    )
+    next(p for p in iter_local(workspace.root, "Playback"))[0].text = smoke
+    offences = hazard_writes(workspace, FixtureLibrary.load())
+    assert offences and all(" plays " in offence for offence in offences)
+
+
+def test_a_sequence_is_not_called_safe():
+    workspace = load("Vibra.qxw")
+    next(iter_local(workspace.root, "Function")).set("Type", "Sequence")
+    assert any("Sequence" in o for o in hazard_writes(workspace, FixtureLibrary.load()))

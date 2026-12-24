@@ -1,0 +1,27 @@
+{
+  "tadu": 2,
+  "id": "t-d8cff177-fa54-47f3-91bf-4d2f8c40e6f8",
+  "title": "Close the blind spots of the hazard check",
+  "state": "done",
+  "category": "development-environment",
+  "type": "test",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "Review of 07e2ac1, each shown on a changed copy of Vibra.qxw that tests/hazard_writes.py called safe: a head whose mode or model does not resolve, a ChannelsGroup, an audio bar or a Playback fader on a pump, a Sequence, a hazer, and a lamp or reset range outside the Maintenance group. None is in the shipped shows."
+  ],
+  "done_when": [
+    "Each of those copies is reported by a test."
+  ],
+  "closed": "2026-12-24",
+  "result": "Close the blind spots of the hazard check",
+  "evidence": [
+    "tests/test_hazard_channels.py makes each copy and hazard_writes reports it; the three shipped shows stay clean."
+  ]
+}
