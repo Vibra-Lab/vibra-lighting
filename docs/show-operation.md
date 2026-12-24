@@ -484,7 +484,7 @@ a live matrix widget. The two-colour mixes on this page are held with ForceLTP
 like the banks, for the reason given on page 3. The two multipage frames inside
 carry a label per page naming the group, because five pages of identically
 captioned buttons is not a page count, it is a guess - and the page carries a
-paragraph saying what it is for, because 245 buttons otherwise read as
+paragraph saying what it is for, because that many buttons otherwise read as
 something somebody is supposed to be using.
 
 Two rules shape all four pages:
