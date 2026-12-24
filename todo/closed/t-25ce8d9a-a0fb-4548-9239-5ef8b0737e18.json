@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-25ce8d9a-a0fb-4548-9239-5ef8b0737e18",
   "title": "Keep machine addresses out of the backlog",
-  "state": "in_progress",
+  "state": "done",
   "category": "development-environment",
   "type": "chore",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "No tracked text file carries a private network address, and a test holds it."
+  ],
+  "closed": "2026-12-24",
+  "result": "Keep machine addresses out of the backlog",
+  "evidence": [
+    "Four task notes no longer carry addresses; tests/test_no_machine_addresses.py scans every tracked text file (2 passed). Earlier commits still hold them: history was not rewritten."
   ]
 }

@@ -13,7 +13,7 @@
     "todos los SHA desde el 2026-08-25 si. Mini (`~/p/DMX-Fixtures` y el",
     "worktree `qlctool`) y MacBook (`ssh macbook`, estaba limpio en `f8385ff`,",
     "qlctool reinstalado) ya reseteados. Falta el Mac del show, fuera de red el",
-    "2026-09-25 (ni Bonjour ni `192.168.1.56`). Siguiente, cuando este en red:",
+    "2026-09-25 (ni Bonjour ni su IP). Siguiente, cuando este en red:",
     "`git status` (guardar lo local), luego `git fetch origin && git reset",
     "--hard origin/main` y `qlctool install --check`. Copia previa y mapa viejo->nuevo en",
     "`~/Backups/vibra-lighting-pre-trailer-rewrite-2026-09-25.bundle` y",
