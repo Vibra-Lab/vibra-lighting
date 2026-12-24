@@ -2,7 +2,7 @@
 
 2026-12-24: docs/README.md left out both DMX audits and the lighting review, so
 nobody following it would have learned they exist. The dated plans and specs
-under docs/superpowers/ share one row.
+under docs/superpowers/ share the row of their folder.
 """
 
 from pathlib import Path
@@ -15,9 +15,8 @@ DOCS = Path(__file__).resolve().parents[1] / "docs"
 def test_every_document_is_indexed():
     index = markdown_links((DOCS / "README.md").read_text(encoding="utf-8"))
     missing = [
-        page.name
-        for page in sorted(DOCS.glob("*.md"))
-        if page.name != "README.md" and page.name not in index
+        page
+        for page in (str(p.relative_to(DOCS)) for p in sorted(DOCS.rglob("*.md")))
+        if page != "README.md" and page not in index and page.split("/")[0] + "/" not in index
     ]
     assert missing == []
-    assert "superpowers/" in index

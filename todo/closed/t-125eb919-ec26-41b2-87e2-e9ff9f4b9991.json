@@ -8,9 +8,9 @@
   "priority": "untriaged",
   "notes": [
     "\"haz lo del resto de repos\". Transferred with `gh api -X POST",
-    "repos/<owner>/<repo>/transfer -f new_owner=Vibra-Lab`: five music and",
-    "events repositories of the owner; each answers at `Vibra-Lab/<name>`, and the",
-    "local clones in `~/p` point there. Left out on purpose: two products that have",
+    "repos/<owner>/<repo>/transfer -f new_owner=Vibra-Lab`: five",
+    "repositories of the owner (one an archived generator, one a public fork); each answers at `Vibra-Lab/<name>`, and the",
+    "four local clones in `~/p` point there. Left out on purpose: two products that have",
     "their own org. One more could not move that day (it did on 2026-09-27)."
   ],
   "closed": "2026-11-17",

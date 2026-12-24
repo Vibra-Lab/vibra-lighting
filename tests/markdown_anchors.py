@@ -2,23 +2,24 @@
 
 import re
 
-from markdown_prose import markdown_prose
-
-HEADING = re.compile(r" {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$")
+from markdown_nodes import markdown_nodes
 
 
 def markdown_anchors(page: str) -> set[str]:
     anchors: set[str] = set()
-    for line in markdown_prose(page):
-        heading = HEADING.match(line)
-        if heading is None:
-            continue
-        text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading[1])
-        slug = re.sub(r"[^\w\- ]", "", text.strip().lower()).replace(" ", "-")
-        repeat = 0
-        anchor = slug
-        while anchor in anchors:
-            repeat += 1
-            anchor = f"{slug}-{repeat}"
-        anchors.add(anchor)
+    heading: list[str] | None = None
+    for node in markdown_nodes(page):
+        if node.type == "heading_open":
+            heading = []
+        elif node.type in ("text", "code_inline") and heading is not None:
+            heading.append(node.content)
+        elif node.type == "heading_close":
+            slug = re.sub(r"[^\w\- ]", "", "".join(heading or ()).strip().lower()).replace(" ", "-")
+            repeat = 0
+            anchor = slug
+            while anchor in anchors:
+                repeat += 1
+                anchor = f"{slug}-{repeat}"
+            anchors.add(anchor)
+            heading = None
     return anchors

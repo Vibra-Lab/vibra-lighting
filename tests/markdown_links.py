@@ -1,18 +1,25 @@
 """Every link target a Markdown page writes, outside its code and comments."""
 
-import re
+from html.parser import HTMLParser
 
-from markdown_prose import markdown_prose
-
-_NOT_TEXT = re.compile(r"<!--.*?-->|(`+)(?!`).*?(?<!`)\1(?!`)", re.S)
-_TARGET = r"(?:<([^<>\n]*)>|((?:[^()\s<]|\([^()\s]*\))(?:[^()\s]|\([^()\s]*\))*))"
-_TITLE = r"""(?:\s+(?:"[^"]*"|'[^']*'))?"""
-_INLINE = re.compile(rf"\]\(\s*{_TARGET}{_TITLE}\s*\)")
-_REFERENCE = re.compile(rf"^ {{0,3}}\[[^\]]+\]:\s*{_TARGET}", re.M)
-_HTML = re.compile(r"""<(?:a|img)\b[^>]*?\b(?:href|src)=["']([^"']*)["']""", re.I)
+from markdown_nodes import markdown_nodes
 
 
 def markdown_links(page: str) -> list[str]:
-    text = _NOT_TEXT.sub("code", "\n".join(markdown_prose(page)))
-    written = [*_INLINE.findall(text), *_REFERENCE.findall(text)]
-    return [angled or bare for angled, bare in written] + _HTML.findall(text)
+    links = _HtmlLinks()
+    for node in markdown_nodes(page):
+        if node.type in ("html_block", "html_inline"):
+            links.feed(node.content)
+        for name in ("href", "src"):
+            if target := node.attrGet(name):
+                links.found.append(str(target))
+    return links.found
+
+
+class _HtmlLinks(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.found: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.found += [value for name, value in attrs if name in ("href", "src") and value]

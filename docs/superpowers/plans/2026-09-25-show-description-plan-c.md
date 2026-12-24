@@ -74,7 +74,7 @@ Read these before every task. A task that breaks one is not done.
    workspace, then the generator fix.
 7. **Commits.** English, conventional, stage only the task's paths, no AI
    attribution and no `Claude-Session:` or co-author trailer (owner,
-   2026-09-25), using the existing git identity (the one in `git log`).
+   2026-09-25), using the owner's configured git identity.
    This repository: commit on `main` and push after Tasks 4 and 7. The new
    repository: its own `main`, pushed in Task 6.
 8. **Destructive steps name their target and what protects it.** Task 5 works
@@ -140,7 +140,7 @@ Read these before every task. A task that breaks one is not done.
   `cd tools/qlctool && .venv/bin/qlctool ... "../../QLC+ Setups/..."` become
   `.venv/bin/qlctool ... "QLC+ Setups/..."` from the repository root.
 - C8. *History is not rewritten beyond the path filter.* Commit authors keep
-  their addresses as they are; both are
+  their addresses; the two are
   already public in `Vibra-Lab/vibra-lighting`, which is a public repository
   (`gh api repos/Vibra-Lab/vibra-lighting --jq .private` prints `false`).
 - C9. *Licences travel as they are.* The toolkit's code is Apache-2.0 and its
@@ -993,9 +993,9 @@ MSG
 git log --format='%an <%ae>' -1
 ```
 
-Expected: the author line is the one in `git log`; if the
+Expected: the author line is the owner's name and address, not a machine default; if the
 clone has no local identity, set it with `git config user.name "Cristian Deluxe"`
-and `git config user.email` with that line's address in this repository only,
+and `git config user.email` with the owner's address in this repository only,
 and amend.
 
 ---

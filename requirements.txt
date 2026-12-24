@@ -1,3 +1,5 @@
 # The toolkit this show is generated with, pinned to a release (ruling C7).
 # Reinstall after changing the tag: .venv/bin/pip install -r requirements.txt
 qlctool[dev] @ git+https://github.com/spectalive/qlctool.git@v0.2.7
+# Reads the pages the way GitHub does (tests/markdown_nodes.py).
+markdown-it-py==4.4.0

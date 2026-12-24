@@ -40,15 +40,16 @@ def broken_links(page: str, folder: str, itself: str, paths: set[str]) -> list[s
         name, _, anchor = target.partition("#")
         name, anchor = unquote(name.partition("?")[0]), unquote(anchor)
         # A leading slash is the top of the repository, as GitHub reads it.
+        folder_only = name.endswith("/")
         linked = normpath(name.lstrip("/") if name.startswith("/") else f"{folder}/{name}")
         text = page
         if name and linked != itself:
-            if linked not in paths:
+            if linked not in paths or (folder_only and (ROOT / linked).is_file()):
                 broken.append(target)
                 continue
             text = (ROOT / linked).read_text(encoding="utf-8") if linked.endswith(".md") else ""
-        # Only a page has headings; `#L3` on another file is a line number.
-        if anchor and (not name or linked.endswith(".md")) and anchor not in markdown_anchors(text):
+        # `#L3` is a line number: of any other file, or of a page shown as text.
+        if anchor and "?plain=1" not in target and (not name or linked.endswith(".md")) and anchor not in markdown_anchors(text):
             broken.append(target)
     return broken
 
@@ -75,7 +76,15 @@ def test_the_anchors_are_githubs():
         "[a](RIG.md)",
         "[a](../../outside.md)",
         "[a](rig.md#gone)",
+        "[a](README.md/)",
+        "![a](gone.png 'title')",
+        "[a](gone(1).md)",
+        "> [a][r]\n>\n> [r]: gone.md",
+        "Press the ` key.\n\n[a](gone.md)\n\nThe ` key again.",
+        "- ```sh\n  ls\n  ```\n\n[a](gone.md)",
+        "<!--\n```\n-->\n\n[a](gone.md)",
         "~~~\n# gone\n~~~\n[a](#gone)",
+        "<!--\n## Gone\n-->\n\n[a](#gone)",
     ],
 )
 def test_a_broken_link_is_seen(link):
@@ -90,7 +99,12 @@ def test_a_broken_link_is_seen(link):
         "[a](../QLC%2B%20Setups/)",
         "[a](../tests/rig_root.py#L3)",
         "# Año\n[a](#a%C3%B1o)",
+        "# A\n# A\n# A\n[a](#a-2)",
+        "[a](rig.md?plain=1#L3)",
         "[a](HTTPS://example.com)",
+        "[a](//example.com/gone.md)",
+        "    [a](gone.md)",
+        "[^1]: gone things",
         "`[a](gone.md)`",
         "```\n[a](gone.md)\n```",
         "<!-- [a](gone.md) -->",

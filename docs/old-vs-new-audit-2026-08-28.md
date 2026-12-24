@@ -281,8 +281,8 @@ The focused scene, colour, and function-graph evidence is reproducible from the 
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 audit_details.py inventory.json \
-  '~/p/DMX-Fixtures/QLC+ Setups/DeluxeEventos2.qxw' \
-  '~/p/DMX-Fixtures/QLC+ Setups/Vibra-split.qxw' \
+  "$HOME/p/DMX-Fixtures/QLC+ Setups/DeluxeEventos2.qxw" \
+  "$HOME/p/DMX-Fixtures/QLC+ Setups/Vibra-split.qxw" \
   > audit-details.recheck.json
 
 cmp audit-details.json audit-details.recheck.json
@@ -292,11 +292,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 compare_scenes.py inventory.json 0 5 \
 cmp scene-matches.json scene-matches.recheck.json
 
 PYTHONDONTWRITEBYTECODE=1 python3 color_coverage.py \
-  '~/p/DMX-Fixtures' \
-  '~/p/DMX-Fixtures/QLC+ Setups/DeluxeEventos2.qxw' \
-  '~/p/DMX-Fixtures/QLC+ Setups/Vibra.qxw' \
-  '~/p/DMX-Fixtures/QLC+ Setups/Vibra-beats.qxw' \
-  '~/p/DMX-Fixtures/QLC+ Setups/Vibra-split.qxw' \
+  "$HOME/p/DMX-Fixtures" \
+  "$HOME/p/DMX-Fixtures/QLC+ Setups/DeluxeEventos2.qxw" \
+  "$HOME/p/DMX-Fixtures/QLC+ Setups/Vibra.qxw" \
+  "$HOME/p/DMX-Fixtures/QLC+ Setups/Vibra-beats.qxw" \
+  "$HOME/p/DMX-Fixtures/QLC+ Setups/Vibra-split.qxw" \
   > color-coverage.recheck.json
 cmp color-coverage.json color-coverage.recheck.json
 ```
