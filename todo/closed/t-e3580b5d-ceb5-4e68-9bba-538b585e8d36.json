@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-e3580b5d-ceb5-4e68-9bba-538b585e8d36",
   "title": "Index every document and mark the demo shows as old",
-  "state": "in_progress",
+  "state": "done",
   "category": "development-environment",
   "type": "docs",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "A test finds every docs/*.md in docs/README.md, and the pages describe the files that are here."
+  ],
+  "closed": "2026-12-24",
+  "result": "Index every document and mark the demo shows as old",
+  "evidence": [
+    "docs/README.md indexes every document, README.md says what Demos/ holds and where Colores/ is, the SMC-PAD transcription points at the PDF; tests/test_docs_index.py fails on the old index."
   ]
 }

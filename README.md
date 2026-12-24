@@ -14,7 +14,7 @@ credentials - is deliberately not in it.
 
 | Path | What it is |
 | --- | --- |
-| `QLC+ Setups/` | The workspaces. `Vibra-split.qxw` carries the current patch; `Vibra.qxw` and `Vibra-beats.qxw` are the same show in other flavours. `DeluxeEventos2.qxw` is the hand-built original, kept as the reference the generators are tested against. |
+| `QLC+ Setups/` | The workspaces. `Vibra-split.qxw` carries the current patch; `Vibra.qxw` and `Vibra-beats.qxw` are the same show in other flavours. `DeluxeEventos2.qxw` is the hand-built original, kept as the reference the generators are tested against. `Demos/` holds early generated shows, not for the rig: its `Vibra.qxw` is an old one of the same name, patched for 27 fixtures without the MAC WASH or the vertical fog. |
 | `QLC+ Fixtures/` | Fixture definitions (`.qxf`), each verified against the manual in `Manual/`. |
 | `QLC+ InputProfiles/` | `M-VAVE-SMC-PAD.qxi` - the MIDI controller's input profile, captured from the real device. |
 | `Manual/` | The rig's manuals, including the scanned leaflets nobody else has. |
@@ -98,8 +98,8 @@ Open, so anyone can use it:
   `QLC+ InputProfiles/` - is under
   the [Apache License 2.0](LICENSE), the licence QLC+ itself uses.
 - **The show and its material** - the workspaces in `QLC+ Setups/`, `docs/`
-  and `Colores/` - is under [CC BY 4.0](LICENSE-CC-BY-4.0): use it, change
-  it, perform it, and credit Vibra.
+  and `QLC+ Setups/Colores/` - is under [CC BY 4.0](LICENSE-CC-BY-4.0): use
+  it, change it, perform it, and credit Vibra.
 - **`Manual/` is not ours.** Those are the manufacturers' manuals, kept for
   reference; they stay under their owners' copyright and neither licence
   covers them.

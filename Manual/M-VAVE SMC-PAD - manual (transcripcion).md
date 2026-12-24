@@ -1,9 +1,9 @@
 # M-VAVE / Sinco SMC-PAD — manual del fabricante
 
 Transcripción del manual oficial, recuperada el 2026-08-29 de
-<https://manuals.plus/sinco/smc-pad-midi-controller-manual>. El resto de esta
-carpeta son PDF del fabricante; aquí no hay PDF porque el sitio no lo sirve a
-una descarga directa, así que esto es el texto transcrito. Las frases entre
+<https://manuals.plus/sinco/smc-pad-midi-controller-manual>. El PDF del
+fabricante está ahora en esta misma carpeta (`M-VAVE SMC-PAD - user manual EN-ZH
+(FCC 2ARCP-SMC-PAD, V04 2024-01).pdf`) y dice lo mismo. Las frases entre
 comillas son literales del manual; lo demás son encabezados de su propia
 estructura.
 
@@ -117,7 +117,8 @@ delante.
 
 El manual **no** documenta ninguna combinación para el canal MIDI, ni para
 `PAD BANK` o `KNOB BANK`, ni un reset de fábrica, ni un reset de transpose
-(solo el de octava).
+(solo el de octava). La parte en chino del PDF añade un dato que la inglesa
+omite: el transpose de `SHIFT` + PAD 13-14 llega como mucho a ±16.
 
 ## NOTE REPEAT
 
