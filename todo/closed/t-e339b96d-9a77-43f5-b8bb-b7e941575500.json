@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-e339b96d-9a77-43f5-b8bb-b7e941575500",
   "title": "Test what the shipped files mean, not only that they match each other",
-  "state": "in_progress",
+  "state": "done",
   "category": "development-environment",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "Each of those breakages fails a test whose expectation comes from a manual, the hand-built show or the checker."
+  ],
+  "closed": "2026-12-24",
+  "result": "Test what the shipped files mean, not only that they match each other",
+  "evidence": [
+    "New tests: test_shipped_checks, test_definition_order, _ranges and _unique, test_description_files, test_toolkit_config, test_stage_plots, and more in test_operator_manual and test_toolkit_pin. Every pair of channels of the 12 generated modes was swapped in memory: what still passes is a swap between two channels of one kind (rings, spots, two speeds of the Mini, two effects of the 7R). Nothing was wrong in the shipped files."
   ]
 }

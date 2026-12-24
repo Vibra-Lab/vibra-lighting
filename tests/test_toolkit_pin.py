@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 import pytest
 import toolkit_drift as module
-from pinned_toolkit_tag import pinned_toolkit_tag
+from pinned_toolkit import pinned_toolkit
 from toolkit_drift import toolkit_drift
 
 
@@ -30,7 +30,13 @@ def test_2026_12_24_an_older_release_is_named_with_the_pin(monkeypatch):
     _install(monkeypatch, {"vcs_info": {"requested_revision": "v0.0.1"}})
     drift = toolkit_drift()
     assert "v0.0.1" in drift
-    assert pinned_toolkit_tag() in drift
+    assert pinned_toolkit()[1] in drift
+
+
+def test_the_same_tag_of_a_fork_is_drift(monkeypatch):
+    origin = {"requested_revision": pinned_toolkit()[1]}
+    _install(monkeypatch, {"url": "https://example.com/fork/qlctool.git", "vcs_info": origin})
+    assert "from another repository" in toolkit_drift()
 
 
 @pytest.mark.parametrize("direct_url", [None, {"dir_info": {"editable": True}}])
