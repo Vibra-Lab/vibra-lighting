@@ -1,0 +1,27 @@
+{
+  "tadu": 2,
+  "id": "t-a07e5b1e-35e2-448b-b3ea-939449442206",
+  "title": "Fail the load of a QLC+ that never started",
+  "state": "done",
+  "category": "development-environment",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "Review of d1fb330: a widgets QLC+ missing a library exits 127 and vibra_compare.py --validate printed 'QLC+ loaded it' three times and exited 0; a file that is not executable still ended in a traceback; the reason for a failed load was dropped (tests/load_verdict.py:16-20)."
+  ],
+  "done_when": [
+    "Stand-in programs that die, cannot run or load cleanly each get the right line and exit code."
+  ],
+  "closed": "2026-12-24",
+  "result": "Fail the load of a QLC+ that never started",
+  "evidence": [
+    "tests/test_load_verdict.py runs stand-in programs that load, die at once (127 and 1), crash as the QML build, or cannot be executed, and covers each exit code of vibra_compare. A crash after the banner needs the toolkit and has its own task."
+  ]
+}

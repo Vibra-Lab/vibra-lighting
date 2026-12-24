@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-99d999c5-3bb3-442a-a4ca-102f3e4cddef",
+  "title": "Pin a qlctool release that fails a QLC+ which exits by itself",
+  "state": "pending",
+  "category": "development-environment",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "waiting",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "In v0.2.7 read_until_loaded.py takes any output of a non-QML build as a finished load and validate_workspace.py drops its exit code, so a QLC+ that prints its banner and crashes, or is still logging at the timeout, counts as a clean load. tests/load_verdict.py only asks for the banner, which does not catch those two.",
+    "Also there: stop_own_process.py runs pgrep before it kills the child, so without pgrep on the machine QLC+ stays running.",
+    "The fix belongs to spectalive/qlctool, which this repository's unattended runs may not change: fail when exit_code is not None or the log has not settled, with a test. Then pin that release here. Related: t-34559a04, where QLC+ 5.3 started with --nogui may exit the same way."
+  ]
+}
