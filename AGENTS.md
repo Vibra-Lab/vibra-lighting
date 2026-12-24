@@ -12,7 +12,7 @@ A lighting-show repository, not an app: XML data (QLC+ `.qxw` workspaces,
 tests in `tests/`. The Python toolkit that generates and checks the show,
 `qlctool` (Python >= 3.11, venv currently 3.14.7; lxml, pygdtf, pymvr), lives in
 https://github.com/spectalive/qlctool since 2026-09-25 and is installed from a
-pinned tag (`requirements.txt`, `v0.1.0`) into the repo-root `.venv`. There is
+pinned tag (`requirements.txt`) into the repo-root `.venv`. There is
 no CI and no server; the "deploy" is the show Mac pulling this repo by hand.
 
 ## Blast radius
@@ -112,9 +112,19 @@ their descriptions, which carry the patch, the plot and every show choice:
 `.venv/bin/python tests/vibra_compare.py --descriptions --validate` does all
 three into a temp dir and fails on any changed byte, check finding or QLC+
 complaint. After a pull that touched `requirements.txt`, run
-`.venv/bin/pip install -r requirements.txt`: the desk and pad checks are found
-through the installed package's `qlctool.rules` entry points, and
+`.venv/bin/pip install -r requirements.txt`: `newshow` run from an older
+toolkit writes an older show, and `tests/test_toolkit_pin.py` fails until the
+installed release is the pinned one (`qlctool --version` does not exist, and
+the package version does not follow the tags). The desk and pad checks are
+found through the installed package's `qlctool.rules` entry points, and
 `qlctool check` refuses to run without them.
+
+When the rig's patch, plot or definitions change, re-export the 3D viewer's
+package in the same pass; `tests/test_shipped_mvr.py` fails when it is stale:
+
+```bash
+.venv/bin/qlctool mvr "QLC+ Setups/Vibra-split.qxw"
+```
 
 If the SMC-PAD's map changed, regenerate its input profile in the same pass -
 the shows carry the profile's _name_, the profile carries the numbers:
@@ -133,15 +143,15 @@ after every pull:
 .venv/bin/qlctool install           # copy what it lacks; restart QLC+ after
 ```
 
-Smoke test, 2026-09-25, Mac mini, against `v0.1.0`:
+Smoke test, 2026-12-24, macOS, against the pinned `v0.2.7`:
 
 ```bash
 .venv/bin/python -m pytest -q
-# -> 30 passed
+# -> 43 passed
 .venv/bin/python tests/vibra_compare.py --validate
 # -> Vibra-split.qxw: identical, 0 finding(s), QLC+ loaded it (and the other two)
 .venv/bin/qlctool check "QLC+ Setups/Vibra-split.qxw"
-# -> QLC+ Setups/Vibra-split.qxw: 522 botones revisados, ningun problema
+# -> QLC+ Setups/Vibra-split.qxw: 501 botones revisados, ningun problema
 ```
 
 ## Traps
@@ -174,9 +184,6 @@ Smoke test, 2026-09-25, Mac mini, against `v0.1.0`:
   source of truth. Re-measuring the pad means editing `smc_pad_device.py` and
   regenerating - never hand-editing the `.qxi`, which is how it came to declare
   the pad's factory notes for a day while the show used different ones.
-  Its header comment still names the toolkit's old in-repo path: it is
-  byte-tested against the pinned release and changes with the next toolkit
-  release.
 - Every generated name comes from the catalogue in `[show] language` (`en` or
   `es`, Spanish by default); a generator module may not spell a catalogue word
   itself, apart from ruling B6's listed exclusions. In the toolkit repository,

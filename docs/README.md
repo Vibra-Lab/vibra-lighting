@@ -4,18 +4,18 @@ What was learned about this show, its rig and the QLC+ file format while
 building `qlctool`. Written down so none of it has to be re-derived. The
 toolkit and its five documents (format, environment, toolkit, checks, QLC+ 5
 verification) moved to https://github.com/spectalive/qlctool on 2026-09-25;
-the rows below link the `v0.1.0` copies.
+the rows below link the copies of the release `requirements.txt` pins.
 
 | Document | What is in it |
 | --- | --- |
-| [qxw-format.md](https://github.com/spectalive/qlctool/blob/v0.1.0/docs/qxw-format.md) | The `.qxw` workspace format, reverse-engineered and confirmed against the real shows: every function type's XML, the traps, and what changed between QLC+ versions |
+| [qxw-format.md](https://github.com/spectalive/qlctool/blob/v0.2.7/docs/qxw-format.md) | The `.qxw` workspace format, reverse-engineered and confirmed against the real shows: every function type's XML, the traps, and what changed between QLC+ versions |
 | [rig.md](rig.md) | The 29 patched fixtures, the groups, which ones move, and how far each fixture definition has been verified |
 | [show-operation.md](show-operation.md) | How these shows are actually run - unattended - and the console and keyboard that follows from that |
-| [qlcplus-environment.md](https://github.com/spectalive/qlctool/blob/v0.1.0/docs/qlcplus-environment.md) | Where QLC+ keeps fixture definitions, how to validate a workspace headless, and which QLC+ versions are in play |
-| [toolkit.md](https://github.com/spectalive/qlctool/blob/v0.1.0/docs/toolkit.md) | What `qlctool` does, command by command, and the two safety nets it rests on |
-| [checks.md](https://github.com/spectalive/qlctool/blob/v0.1.0/docs/checks.md) | The `qlctool check` rules: what each one catches and the night it came from |
+| [qlcplus-environment.md](https://github.com/spectalive/qlctool/blob/v0.2.7/docs/qlcplus-environment.md) | Where QLC+ keeps fixture definitions, how to validate a workspace headless, and which QLC+ versions are in play |
+| [toolkit.md](https://github.com/spectalive/qlctool/blob/v0.2.7/docs/toolkit.md) | What `qlctool` does, command by command, and the two safety nets it rests on |
+| [checks.md](https://github.com/spectalive/qlctool/blob/v0.2.7/docs/checks.md) | The `qlctool check` rules: what each one catches and the night it came from |
 | [panel-effects.md](panel-effects.md) | The WX panels' 42 built-in programmes, catalogued from the owner's videos of each one |
-| [qlc5-verification.md](https://github.com/spectalive/qlctool/blob/v0.1.0/docs/qlc5-verification.md) | Which QLC+ 5 features the installed binary really supports, verified against the source clone |
+| [qlc5-verification.md](https://github.com/spectalive/qlctool/blob/v0.2.7/docs/qlc5-verification.md) | Which QLC+ 5 features the installed binary really supports, verified against the source clone |
 | [old-vs-new-audit-2026-08-28.md](old-vs-new-audit-2026-08-28.md) | The hand-built show audited against the generated one: what the old one still did better |
 | [spectalive/smc-pad](https://github.com/spectalive/smc-pad) (`docs/smc-pad-led.md`) | Lighting the SMC-PAD's pads from the show: why MIDI cannot, the BLE GATT protocol the app uses, and the bridge that reads this show's `Vibra.pads.json` |
 | [usb-dmx-interface.md](usb-dmx-interface.md) | Why the FT232R dongle randomly flashes the rig, the gig-day mitigations, and the researched DIY replacement (Pico or Raspberry Pi) |
