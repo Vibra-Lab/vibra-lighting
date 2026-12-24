@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-cecfa6c1-8712-46f4-ba31-c5d4f1837ce8",
+  "title": "See the smoke a QLC+ 5 fader or an audio bar plays",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "Second review of 315c53a. QLC+ 5 saves a fader's function as <Adjust Function=ID> and reads <Playback> as legacy (qmlui/virtualconsole/vcslider.cpp:1326, 1541), and an audio bar can run a function or press a button (ui/src/audiobar.cpp:249-270). With 'Humo ON' in either, hazard_writes returned nothing, and qlctool check says nothing about smoke. A pump on a fixture not typed Smoke or Hazer was missed too."
+  ],
+  "done_when": [
+    "Each of the three is reported, with a test."
+  ]
+}

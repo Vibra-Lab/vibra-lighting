@@ -1,0 +1,16 @@
+{
+  "tadu": 2,
+  "id": "t-6e38c7b3-a00e-4555-83c7-7389c3b84032",
+  "title": "Let the light check know a dimming range on a strobe channel",
+  "state": "pending",
+  "category": "development-environment",
+  "type": "bug",
+  "priority": "low",
+  "kind": "waiting",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "Audibax IOWA70 channel 6 dims at 8-134 and strobes above it. Since 1083ba6 marks 240-255 as open, qlctool v0.2.7 (shutter_off_range) takes every value outside the open and strobe ranges for dark, so a colour scene writing 134 is reported as unlit. Only Pantera.qxw patches the head, and none of its 13 new findings is this case: those scenes write 0 or nothing there. Pantera is an old show with 107 findings, kept for reference.",
+    "The fix belongs to spectalive/qlctool, which this repository's unattended runs may not change."
+  ]
+}

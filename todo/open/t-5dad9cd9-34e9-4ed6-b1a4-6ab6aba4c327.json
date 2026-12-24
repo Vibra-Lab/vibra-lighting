@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-5dad9cd9-34e9-4ed6-b1a4-6ab6aba4c327",
+  "title": "Take order numbers and session links out of the public files",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "security",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "Second review of ca84a6d: docs/rig.md held two order numbers and the plans a session link; a bundle id, the end of a private address and a remark about money stayed in the backlog. The detector also missed a host name followed by a slash, a home folder whose name starts with user-, and any second address on the lines that wait."
+  ],
+  "done_when": [
+    "They are gone and tests/private_details.py sees those forms."
+  ]
+}
