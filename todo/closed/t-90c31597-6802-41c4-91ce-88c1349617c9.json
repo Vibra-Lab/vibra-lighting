@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-90c31597-6802-41c4-91ce-88c1349617c9",
   "title": "Say so when the installed qlctool is not the pinned release",
-  "state": "in_progress",
+  "state": "done",
   "category": "development-environment",
   "type": "bug",
   "priority": "high",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "The suite and tests/vibra_compare.py both name the installed and the pinned tag and the command that fixes it."
+  ],
+  "closed": "2026-12-24",
+  "result": "Say so when the installed qlctool is not the pinned release",
+  "evidence": [
+    "tests/test_toolkit_pin.py failed with v0.2.0 installed and passes with v0.2.7; vibra_compare.py names both tags and exits 1 on drift. 43 tests pass on macOS and Linux."
   ]
 }
