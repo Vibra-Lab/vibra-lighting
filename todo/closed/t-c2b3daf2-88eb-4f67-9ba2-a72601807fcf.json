@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-c2b3daf2-88eb-4f67-9ba2-a72601807fcf",
   "title": "Make the operator manual describe the console and pad that ship",
-  "state": "in_progress",
+  "state": "done",
   "category": "general",
   "type": "docs",
   "priority": "high",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "The prose matches the shipped workspaces and a test compares the key and pad tables with them."
+  ],
+  "closed": "2026-12-24",
+  "result": "Make the operator manual describe the console and pad that ship",
+  "evidence": [
+    "docs/show-operation.md and README.md rewritten against Vibra.qxw; tests/test_operator_manual.py compares the key table with the three workspaces and the pad grids with Vibra.pads.json, and failed on the old manual. Linux gate: 47 passed, three shows identical with 0 findings, qlctool check clean."
   ]
 }
