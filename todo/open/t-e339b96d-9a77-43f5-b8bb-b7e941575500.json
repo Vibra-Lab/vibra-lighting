@@ -1,0 +1,23 @@
+{
+  "tadu": 2,
+  "id": "t-e339b96d-9a77-43f5-b8bb-b7e941575500",
+  "title": "Test what the shipped files mean, not only that they match each other",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "About 120 deliberate breakages of the shipped files. The byte pins say that something changed, never that it is wrong: once the shows were regenerated and re-hashed, every swap of two channels in a patched mode passed, and marking the spray fogger's pump as an effect passed with no other change, though qlctool check gives 8 stuck-smoke findings for it (the bug of 2026-08-29).",
+    "Also unseen: an output line in a .toml that overwrites another show, a wrong folder in qlctool.toml, a second definition of a model, a toolkit from another fork, and plots, 'held' remarks and haze minutes that no longer say what ships."
+  ],
+  "done_when": [
+    "Each of those breakages fails a test whose expectation comes from a manual, the hand-built show or the checker."
+  ]
+}
