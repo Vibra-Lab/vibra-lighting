@@ -1,0 +1,16 @@
+{
+  "tadu": 2,
+  "id": "t-105829fc-b38b-4bf8-b8ca-64e7aed1e8b5",
+  "title": "Decide whether the beats show's colour wheels should follow the music",
+  "state": "pending",
+  "category": "development-environment",
+  "type": "decision",
+  "priority": "low",
+  "kind": "decision",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "notes": [
+    "2026-12-24: vibra-beats.toml states colour_wheel = 8 beats, but in Vibra-beats.qxw Rueda Colores, Simples, Pastel, Multicolor and the per-group wheels carry no Beats tempo: the toolkit only moves chasers whose steps are Scenes and that its timings name, and a wheel step also starts matrices. That show has no tempo dial either, so its colours always change every 3.3 s whatever the music does. Gobos, prism, the odd/even ping-pong and the matrix cycles do follow it.",
+    "Options: leave it and drop the unused timing, or have the toolkit put the wheels on Beats with no crossfade (a crossfade in beats corrupts a matrix's own clock). The change is made in the toolkit, not here."
+  ]
+}

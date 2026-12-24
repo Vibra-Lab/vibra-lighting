@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-1d8acefa-9d0b-40c3-b512-8746989c6f60",
+  "title": "Give the 7R and the Mini a fixed lens in their definitions",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "2026-12-24: both state a widest angle (3.8 and 8 degrees) with a narrowest of 0. QLC+ reads 0 as 'not stated' and uses 10 (qmlui/mainview3d.cpp, initializeFixture), and with no zoom channel it draws the narrowest one, so a 3.8 degree needle is drawn at 10. docs/rig.md already says the 7R's lens is fixed at 3.8."
+  ],
+  "done_when": [
+    "Both state the same angle twice and a test refuses a definition that states only the widest one."
+  ]
+}

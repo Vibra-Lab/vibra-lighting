@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-8a15a1bc-9150-47cb-a6ed-51579be828cf",
+  "title": "Fix the show documents that no longer match the files",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "docs",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "2026-12-24: docs/rig.md links a section that does not exist (#what-the-manual-corrected); docs/show-operation.md gives the MiN Wash's old closed range (1-7, now 0-7) and fourteen held beam colours (there are fifteen and two rainbows), and does not say which layers of Vibra-beats follow the music; AGENTS.md quotes an old test count."
+  ],
+  "done_when": [
+    "The texts match the shipped files and a test follows every relative link and anchor."
+  ]
+}

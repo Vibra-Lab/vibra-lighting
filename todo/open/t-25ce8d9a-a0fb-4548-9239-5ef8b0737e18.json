@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-25ce8d9a-a0fb-4548-9239-5ef8b0737e18",
+  "title": "Keep machine addresses out of the backlog",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "2026-12-24: AGENTS.md keeps addresses out of this repository, and some task notes carried them."
+  ],
+  "done_when": [
+    "No tracked text file carries a private network address, and a test holds it."
+  ]
+}

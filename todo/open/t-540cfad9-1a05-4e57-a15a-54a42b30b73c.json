@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-540cfad9-1a05-4e57-a15a-54a42b30b73c",
+  "title": "Hold the shipped shows to never writing a lamp or reset channel",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "2026-12-24: 100-105 on the 7R's channel 16 puts out a 230 W lamp mid-show, and the Mini, the MAC WASH and the CromoWash reset from theirs. No scene writes them today, but no toolkit rule and no test would notice one that did. The same for a console fader on a smoke pump."
+  ],
+  "done_when": [
+    "A test walks scenes and console faders of the three shows and fails when a maintenance channel is written or a fader drives a pump."
+  ]
+}

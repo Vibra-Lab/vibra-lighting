@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-4d8be5e3-af69-41a5-a816-19813faa7445",
+  "title": "Say QLC+ is missing instead of crashing in vibra_compare --validate",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "2026-12-24: without QLC+ installed, tests/vibra_compare.py --validate ends in a FileNotFoundError traceback after the first workspace, so the hash and the findings of the three are never printed."
+  ],
+  "done_when": [
+    "The three lines are printed, each says it was not validated and why, and the exit code is still 1."
+  ]
+}

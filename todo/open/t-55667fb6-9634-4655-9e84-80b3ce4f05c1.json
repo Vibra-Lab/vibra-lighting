@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-55667fb6-9634-4655-9e84-80b3ce4f05c1",
+  "title": "Correct the IOWA70 definition's weight and lamp presets",
+  "state": "in_progress",
+  "category": "development-environment",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "2026-12-24: the manual gives 2.7 kg net and 3.5 kg packed, and the definition states 3.5. Its dimmer and strobe channel marks 0-7 LampOff and two ranges LampOn, but the fixture is an LED with no lamp to strike. The IOWA70 and the Vortex PC-64 also carry ActsOn leftovers like the one removed from the MiN Wash on 2026-09-26. Not patched in any Vibra show (the Vortex is; ActsOn changes nothing there)."
+  ]
+}
