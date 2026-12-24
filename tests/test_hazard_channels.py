@@ -80,17 +80,69 @@ def test_an_audio_bar_on_a_pump_is_seen():
     assert offence.startswith("audio bar ")
 
 
-def test_a_fader_that_plays_the_smoke_is_seen():
-    workspace = load("Vibra.qxw")
-    smoke = next(
+def smoke_scene(workspace: Workspace) -> str:
+    return next(
         function.attrib["ID"]
         for function in iter_local(workspace.root, "Function")
         for written in iter_local(function, "FixtureVal")
         if written.attrib["ID"] == str(AF150) and written.text == "0,255"
     )
-    next(p for p in iter_local(workspace.root, "Playback"))[0].text = smoke
+
+
+def playback(workspace: Workspace, function_id: str) -> None:
+    next(iter_local(workspace.root, "Playback"))[0].text = function_id
+
+
+def adjust(workspace: Workspace, function_id: str) -> None:
+    old = next(iter_local(workspace.root, "Playback"))
+    tag = old.tag.replace("Playback", "Adjust")
+    old.getparent().replace(old, etree.Element(tag, Attribute="0", Function=function_id))
+
+
+def bar_function(workspace: Workspace, function_id: str) -> None:
+    bar = next(iter_local(workspace.root, "SpectrumBar"))
+    del bar.attrib["WidgetID"]
+    bar.set("Type", "2")
+    bar.set("FunctionID", function_id)
+
+
+def bar_button(workspace: Workspace, function_id: str) -> None:
+    button = next(
+        button
+        for button in iter_local(workspace.root, "Button")
+        for function in iter_local(button, "Function")
+        if function.get("ID") == function_id
+    )
+    next(iter_local(workspace.root, "SpectrumBar")).set("WidgetID", button.attrib["ID"])
+
+
+def bar_cue_list(workspace: Workspace, function_id: str) -> None:
+    bar = next(iter_local(workspace.root, "SpectrumBar"))
+    cues = etree.SubElement(bar.getparent(), bar.tag.replace("SpectrumBar", "CueList"), ID="9999")
+    etree.SubElement(cues, bar.tag.replace("SpectrumBar", "Chaser")).text = function_id
+    bar.set("WidgetID", "9999")
+
+
+@pytest.mark.parametrize("play", [playback, adjust, bar_function, bar_button, bar_cue_list])
+def test_a_fader_or_a_bar_that_plays_the_smoke_is_seen(play):
+    workspace = load("Vibra.qxw")
+    play(workspace, smoke_scene(workspace))
     offences = hazard_writes(workspace, FixtureLibrary.load())
     assert offences and all(" plays " in offence for offence in offences)
+
+
+def test_a_scene_that_leaves_the_lamp_and_the_pump_at_zero_is_safe():
+    workspace = load("Vibra.qxw")
+    smoke = smoke_scene(workspace)
+    playback(workspace, smoke)
+    for written in iter_local(workspace.root, "FixtureVal"):
+        if written.attrib["ID"] == str(BEAM) and written.text:
+            written.text += ",15,0"
+    for function in iter_local(workspace.root, "Function"):
+        if function.get("ID") == smoke:
+            for written in iter_local(function, "FixtureVal"):
+                written.text = "0,0"
+    assert hazard_writes(workspace, FixtureLibrary.load()) == []
 
 
 def test_a_sequence_is_not_called_safe():
@@ -103,6 +155,7 @@ def test_a_sequence_is_not_called_safe():
     "model, old, new, fixture, channel",
     [
         ("Generic Smoke", "<Type>Smoke", "<Type>Hazer", AF150, 0),
+        ("LED Spray Fog", "<Type>Smoke", "<Type>Color Changer", SPRAY_FOG, 0),
         ("BEAM 230W 7R", '<Group Byte="0">Maintenance', '<Group Byte="0">Effect', BEAM, 15),
     ],
 )

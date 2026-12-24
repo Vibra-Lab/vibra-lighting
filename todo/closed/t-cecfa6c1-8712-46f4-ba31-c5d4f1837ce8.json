@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-cecfa6c1-8712-46f4-ba31-c5d4f1837ce8",
   "title": "See the smoke a QLC+ 5 fader or an audio bar plays",
-  "state": "in_progress",
+  "state": "done",
   "category": "development-environment",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "Each of the three is reported, with a test."
+  ],
+  "closed": "2026-12-24",
+  "result": "See the smoke a QLC+ 5 fader or an audio bar plays",
+  "evidence": [
+    "tests/test_hazard_channels.py plays the smoke through Playback, Adjust, a bar's function, its button and its cue list, and types a fogger as a colour changer; undoing each fix makes a test fail. The three shipped shows are clean."
   ]
 }

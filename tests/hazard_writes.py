@@ -8,6 +8,7 @@ from qlctool.checks.lit import lit
 from qlctool.checks.reach import reach
 from qlctool.fixture_library import FixtureLibrary
 from qlctool.fog_offsets import fog_offsets
+from qlctool.is_smoke_machine import is_smoke_machine
 from qlctool.iter_local import iter_local
 from qlctool.patched_fixtures import patched_fixtures
 from qlctool.resolved_definition import resolved_definition
@@ -39,7 +40,7 @@ def hazard_writes(workspace: Workspace, library: FixtureLibrary) -> list[str]:
             ranges = capability.capabilities_by_offset[offset]
             if group == "Maintenance" or any(r.preset.startswith(_PRESETS) for r in ranges):
                 maintenance[fixture.fixture_id, offset] = f"{fixture.name} channel {offset + 1}"
-        if capability.is_smoke:
+        if is_smoke_machine(capability):
             for offset in fog_offsets(capability):
                 pumps[fixture.fixture_id, offset] = f"{fixture.name} channel {offset + 1}"
 
@@ -70,13 +71,11 @@ def hazard_writes(workspace: Workspace, library: FixtureLibrary) -> list[str]:
             offences.append(f"{who} drives {hazard}")
 
     graph, groups = build_show_graph(root, capabilities), group_fixtures(root)
-    for slider in iter_local(root, "Slider"):
-        for function_id in _played(slider):
-            for fixture_id, written in reach(graph, groups, function_id).items():
-                for channel, value in written.items():
-                    if lit(value) and (fixture_id, channel) in pumps:
-                        hazard = pumps[fixture_id, channel]
-                        offences.append(f"fader {slider.get('Caption')} plays {hazard}")
+    for who, function_id in _players(root):
+        for fixture_id, written in reach(graph, groups, function_id).items():
+            for channel, value in written.items():
+                if lit(value) and (fixture_id, channel) in pumps:
+                    offences.append(f"{who} plays {pumps[fixture_id, channel]}")
     return offences
 
 
@@ -85,7 +84,23 @@ def _pairs(text: str | None) -> list[tuple[int, int]]:
     return list(zip(numbers[::2], numbers[1::2], strict=True))
 
 
-def _played(slider: etree._Element) -> list[int]:
-    """The function a Playback fader runs; every slider carries the tag, unset."""
-    ids = [f.text for playback in iter_local(slider, "Playback") for f in playback if f.text]
-    return [int(i) for i in ids if int(i) != 0xFFFFFFFF]
+def _players(root: etree._Element) -> list[tuple[str, int]]:
+    """Every function a fader or the music runs: (who, function id)."""
+    pressed: dict[str | None, list[str | None]] = {}
+    for button in iter_local(root, "Button"):
+        pressed[button.get("ID")] = [f.get("ID") for f in iter_local(button, "Function")]
+    for cues in iter_local(root, "CueList"):
+        pressed[cues.get("ID")] = [chaser.text for chaser in iter_local(cues, "Chaser")]
+
+    players: list[tuple[str, str | None]] = []
+    for slider in iter_local(root, "Slider"):
+        who = f"fader {slider.get('Caption')}"
+        # QLC+ 4 writes Playback; QLC+ 5 reads it and saves Adjust.
+        players += [(who, f.text) for play in iter_local(slider, "Playback") for f in play]
+        players += [(who, adjust.get("Function")) for adjust in iter_local(slider, "Adjust")]
+    for tag in ("VolumeBar", "SpectrumBar"):
+        for bar in iter_local(root, tag):
+            runs = [bar.get("FunctionID"), *pressed.get(bar.get("WidgetID"), [])]
+            players += [("audio bar", function_id) for function_id in runs]
+    # An unset function is saved as the largest id, which reaches nothing.
+    return [(who, int(function_id)) for who, function_id in players if function_id]
