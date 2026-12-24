@@ -41,12 +41,10 @@ into every workspace - see `qlctool/generate/smc_pad_bindings.py` in
 [spectalive/qlctool](https://github.com/spectalive/qlctool) for the map and its
 capture notes:
 
-- **Pads 13-16**: flash, slow flash, colour flash, colour beam
-- **Pads 9-12**: vertical smoke, smoke, strobe, soft strobe
-- **Pads 5-8**: AUTO, fiesta, locura, tranquilo
-- **Pads 1-3**: full white, blackout scene, charla (pad 4 free on purpose)
-- **SHIFT + top rows**: the eight manual layers
-- **Encoders 1-3**: grand master, colour wheel speed, movement speed
+- **Pads**: the hits on the top two rows, the room's states on the bottom two,
+  and the JUGAR layer behind `PAD BANK` - the grids are in
+  [docs/show-operation.md](docs/show-operation.md#the-smc-pad)
+- **Encoders 1-3**: grand master, tempo, movement speed
 - **`<` / `>`**: console pages; **pause** = stop all; **record** = blackout
 
 QLC+ setup on a new machine: copy the `.qxi` into QLC+'s InputProfiles

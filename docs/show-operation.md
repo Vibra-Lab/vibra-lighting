@@ -12,17 +12,22 @@ console" below.
 
 ## Consequences for how the show is built
 
-- **One thing to press.** `AUTO` is a Collection of four things: the rig-wide
-  colour wheel, the pixel groups' matrix cycle, the smoke timer, and
-  `Ciclo Energia` - the chaser that walks the night through its energy levels.
+- **One thing to press.** `AUTO` is a Collection: the rig-wide colour wheel
+  (`Rueda Colores`), the smoke timer (`Humo Auto`), the pixel groups' intensity
+  (`Pixeles ON`), the panels' own cycle (`Ciclo Paneles Mixto`) and `Ciclo
+  Energia` - the chaser that walks the night through its energy levels. Under
+  them sit four floors (`Cabezas Suelo`, `Gobo Suelo`, `Prisma Suelo`, `Paneles
+  Suelo`), so a pick that is released lands on a known look and not on
+  whatever it left behind.
 - **One fixture, one colour source.** RGB channels mix HTP, so a fixture told
   red by one function and blue by another comes out magenta, and a third source
-  makes it white. The bars and the panels belong to their matrix; the rig-wide
-  wheel lights everything else and is generated with those fixtures excluded.
-  That is why the matrix cycle sits in `AUTO` beside the colour wheel and not
-  inside an energy level: a level that owns the bars' colour hands it back on
-  every step, and two levels running at once put two colour sources on one
-  fixture. Which is exactly what the old console let somebody press.
+  makes it white. So there is one wheel, and it carries the pixel groups with
+  it: each step is `Rig X + Pixeles`, a scene for the fixtures plus a matrix in
+  the same colour for the bars and another for the rings of the MAC WASH
+  (`Lyres`). The wheel sits in `AUTO` and not inside an energy level: a level
+  that owns a colour hands it back on every step, and two levels running at
+  once put two colour sources on one fixture. Which is exactly what the old
+  console let somebody press.
 - **Nothing here is trusted to stay true by itself.** Every rule in this
   section is a rule `qlctool check` enforces over every button on the console -
   see [checks.md](https://github.com/spectalive/qlctool/blob/v0.2.7/docs/checks.md). The show ran on luck until it had one.
@@ -38,48 +43,50 @@ console" below.
   leaves them on last night's magenta.
 - **A fixture that animates itself is left to.** The four panels carry 42
   built-in effects behind a mode channel; under `AUTO` and the lively moments
-  they run `Ciclo Paneles` rather than taking the rig's colour, because in that
-  mode they ignore red, green and blue anyway. Every colour look drives the mode
-  channel back to off, so anything that means to colour them can.
+  they run `Ciclo Paneles Mixto`: eight minutes of those effects, where they
+  ignore red, green and blue anyway, then four in manual on the rig's colour.
+  Every colour look drives the mode channel back to off, so anything that means
+  to colour them can.
 - **A group is a picture, not a container.** An RGBMatrix paints one grid
   across every head of a group, so two kinds of light in one group are two
   halves of one picture - and the half that occupies fewer columns is dark
   whenever the sweep is elsewhere. The two LED bars, the four wall panels, the
-  moving heads and the PARs each have their own group and their own grid, sized
-  exactly to what is in it.
+  moving heads, the PARs and the two MAC WASH rings each have their own group
+  and their own grid, sized exactly to what is in it.
 - **An effect gets time to finish.** An RGBMatrix walks a fixed number of
-  frames that depends on the script and on the grid - a Fill over the eight-wide
-  bars is eight of them, a Waves is twelve - so the cycle holds each one for a
-  full pass at its own speed rather than for a flat two seconds. Cutting a Fill
-  in half is what made the bars light halfway, jump colour, and light halfway
-  again all night.
+  frames that depends on the script and on the grid - a Fill over the
+  eight-wide bars is eight of them, a Waves is twelve - so a matrix cycle holds
+  each one for a full pass at its own speed rather than for a flat two seconds.
+  Cutting a Fill in half is what made the bars light halfway, jump colour, and
+  light halfway again all night.
 - **The unattended cycle carries no strobe.** The `Strobe` matrices are still
   generated and still on the console; they are simply not among the steps of
-  `Ciclo Matrices`. A strobe is a button somebody holds - the same rule the
-  shutter strobes already followed - and six of them rotating through a cycle
-  is what the room read as "the pixels are off half the time".
+  the `Ciclo Matrices` chasers. A strobe is a button somebody holds - the same
+  rule the shutter strobes already followed - and six of them rotating through
+  a cycle is what the room read as "the pixels are off half the time".
 - **A matrix writes RGB and nothing else.** The HYULIGHTS panels keep a master
   dimmer on their first channel and a shutter on their fifth, and no matrix
   touches either. The rig-wide wheel used to open them by accident, on every
   step; taking those fixtures off the wheel took that away too and left them
   coloured and dark, lit only under a flat scene like `Flash 100%`. `Pixeles
   ON` holds their intensity open and carries no colour at all, and it travels
-  everywhere the pixel cycle travels - into `AUTO` and into every moment that
-  runs one.
-- **The night goes somewhere.** Every professional room is built as a handful of
-  looks per energy level, and moves between them; strobes, fast movement, prism
-  and big chases are held back for the peak, because a rig that spends
+  everywhere the colour wheel travels - into `AUTO` and into every moment that
+  runs it.
+- **The night goes somewhere.** Every professional room is built as a handful
+  of looks per energy level, and moves between them; strobes, fast movement,
+  prism and big chases are held back for the peak, because a rig that spends
   everything in the first minute has nowhere to grow. `Ciclo Energia` steps
   `Nivel Ambiente` (4 min) -> `Nivel Fiesta` (8) -> `Nivel Peak` (40 s) ->
-  `Nivel Fiesta` (8), a wave rather than a ramp - Peak is a burst, because two
-  continuous minutes of fast movement and prism stop reading as a peak at all.
-  The colour bed, the pixels and the haze stay **outside** the cycle, which is
-  what keeps a level change from blacking the room out. A level carries
-  movement, gobos, prism, the dimmer chase **and its own intensity base**
-  (`Intensidad Ambiente` low, `Intensidad Total` full; since 2026-08-27 the
-  colour scenes own no dimmers, so a level change really is a brightness
-  change) - never colour.
-- **A level is not a button.** `Nivel Ambiente`, `Nivel Fiesta` and `Nivel Peak`
+  `Nivel Fiesta Dinamico` (4), a wave rather than a ramp - Peak is a burst,
+  because two continuous minutes of fast movement and prism stop reading as a
+  peak at all. The colour bed, the pixels and the haze stay **outside** the
+  cycle, which is what keeps a level change from blacking the room out. A level
+  carries movement, gobos, prism, the dimmer programmes **and its own intensity
+  base** (`Intensidad Ambiente` low, `Intensidad Total` full, `Intensidad Peak`
+  under the two levels whose dimmers move; since 2026-08-27 the colour scenes
+  own no dimmers, so a level change really is a brightness change) - never
+  colour.
+- **A level is not a button.** The four `Nivel ...` Collections
   are what the cycle steps; they have no button at all. Pressing one by hand
   gave that level two owners and left the other one running underneath, which
   is how the room ended up on every colour at once. What a person presses
@@ -97,14 +104,19 @@ console" below.
   wash shapes and `Suaves Beams` keeps the needles moving too. The gobo wheel
   is parked open, and the room sits on the low intensity base. Total stillness
   belongs to `Charla`, on purpose.
-- **Movement is per optics family.** A wash's soft wide beam and a 7R needle
-  cannot share one geometry: `Movimientos Washes` runs bigger and slower than
-  `Movimientos Beams` (which carries the fan as a rest step), and the Peak
-  pair `Rapidos Washes` / `Rapidos Beams` doubles the pace, each at its own
-  size. `Movimientos Cabezas` and `Movimientos Rapidos` remain the one-press
-  names: Collections over the family chasers.
-- **Everything that cycles is `RunOrder="Random"`.** A fixed order reads as a
-  loop within a couple of minutes when nobody is intervening.
+- **Movement is per optics family, on one clock.** A wash's soft wide beam and
+  a 7R needle cannot share one geometry, so every shape is two sets of EFX, each
+  at its own size. `Movimientos Cabezas` steps them together: eight figures
+  (circle, eight, line, diamond, square, leaf, Lissajous and `Cascada Beams`),
+  ten seconds each plus a five-second crossfade, washes and beams on the same
+  figure at the same speed. The Peak pair `Rapidos Washes` / `Rapidos Beams`
+  (`Movimientos Rapidos`) runs three times as fast, each family on its own
+  chaser.
+- **What a person would notice repeating is `RunOrder="Random"`:** the colour,
+  gobo, panel-effect and matrix wheels, and the fast and slow movement. A fixed
+  order reads as a loop within a couple of minutes when nobody is intervening.
+  What runs in order does so on purpose: the energy cycle, the panels' two
+  phases, the dimmer programmes, the prism dance and the eight head figures.
 - **Smoke runs on its own timer** - a burst, then a long wait, forever - and is
   driven from nowhere else.
 - **The rig changes colour together.** `Rueda Colores` is one wheel over every
@@ -137,11 +149,11 @@ console" below.
   red/magenta, magenta/blue, cyan/blue, green/cyan, yellow/green, both ways
   round, which is what the per-group `Rueda Mezcla` steps. Opposites on one
   surface mix towards white (`rule_split_complementary`).
-- **A matrix cycle only runs under AUTO where a group is really pixels.** A
-  matrix paints its own group's colour, so a cycle over the heads and another
-  over the PARs desynchronises them again. The bars and panels keep theirs -
-  they have cells to draw across - and the heads and the PARs take their colour
-  from the wheel.
+- **No state runs a matrix cycle.** A matrix paints its own group's colour, so
+  a cycle per group desynchronises the rig again. Under `AUTO` the bars and the
+  MAC WASH rings get their matrix from the wheel's own step (a Fill; a Waves on
+  the contrasts), and `Ciclo Matrices BarrasLed` / `PAR` / `Lyres` are buttons
+  on the library page.
 - **The beams' colour comes from the same wheel.** They have no RGB, so a colour
   scene could not reach them and `Color Beam Animacion` - which started after
   the colour wheel and therefore won their one colour channel - had them on a
@@ -169,8 +181,8 @@ console" below.
 `qlctool newshow` builds all of it on the existing patch. Structure:
 
 - Base looks: `Blanco Total`, `Todo Negro`, `Flash 100%`, `Flash 50%`, and
-  `Pixeles ON` - the intensity of the pixel groups, whose colour is their
-  matrix's. One
+  `Pixeles ON` - the intensity of the pixel groups, whose colour is the
+  wheel's. One
   white, not three: `Luces ON`, `Todo Blanco` and `Flash 100%` were all full
   white on the same fixtures, which is why nobody could say what the difference
   was - there was none. What is left is a latched work light (`Blanco Total`)
@@ -192,10 +204,10 @@ console" below.
   `Rueda Colores <group>` (every solid but white) and a `Rueda Mezcla <group>`,
   both Random
 - Matrix effects per group (algorithm x colour) with a cycle chaser
-- Movement per family: wash EFX and beam EFX per shape, phases spread evenly,
-  each family on its own Random chaser, plus the slow wash pair for Ambiente
-  and the fast pair for Peak - the speed lives on the EFX, not on the chaser
-  that steps it. The pro figures rotate among the shapes: `Ola Vertical`
+- Movement per family: wash EFX and beam EFX per shape, stepped together by
+  `Ciclo Movimientos Cabezas`, plus the slow pair for Ambiente and the fast pair
+  for Peak - the speed lives on the EFX, not on the chaser that steps it. Four
+  more figures are JUGAR picks that no cycle steps: `Ola Vertical`
   (the tilt wave - Line at width 0, Serial cascade), `Barrido Unison` (the
   synced push - every head in phase, the mirror making the sides meet), and
   the two beam rests, `Beams Abanico` (the fan) and `Beams Cruce` (the X).
@@ -203,9 +215,10 @@ console" below.
   and `Lissajous`, so no shape button leaves four heads standing - and every
   shape has three buttons: the phased one, a `Simultaneo` (all heads at phase
   0) and an `Alternado` (alternate heads running the figure backwards, which is
-  "cada cabeza para un lado"). The beams' figure takes half the washes' time,
-  so the two families rhyme instead of drifting
-- `Cabezas Centro`, `Intensidad Ambiente` / `Intensidad Total`, and the four
+  "cada cabeza para un lado"). The cycle uses the `Simultaneo` ones, and both
+  families take sixteen seconds a figure, so they do not drift apart
+- `Cabezas Centro`, `Intensidad Ambiente` / `Intensidad Total` / `Intensidad
+  Peak`, and the four
   energy levels with `Ciclo Energia` over them - the way down from the peak
   is `Nivel Fiesta Dinamico`, party movement with the dimmers taking turns
   between the running chase and the odd/even ping-pong (`Dimmer Programas`)
@@ -227,7 +240,8 @@ console" below.
   rotation channel can do, `Prisma Giro Rapido` and `Prisma Giro Inverso`
 - `Humo Auto`, and the three other rhythms beside it
 - `Rueda Mezcla`, a collection over the per-group mix wheels, and `AUTO` over
-  the colour wheel, the pixel cycle, the haze and the energy cycle
+  the colour wheel, the pixels' intensity, the panels' cycle, the haze, the
+  energy cycle and the four floors
 
 ## Symmetry: one side runs backwards
 
@@ -236,14 +250,15 @@ in parallel. The rig reads as designed when the pairs open and close together,
 and the way to get that is to reverse the fixtures on one side of the centre
 line - `x_rot` and pan invert are not involved, the EFX carries a `Direction`
 per fixture. `house_right_fixture_ids` reads the sides off the plot's own
-positions, so a re-hang changes the mirror by changing the plot. Today that is
-CromoWash #2 and beams 21 and 23.
+positions, so a re-hang changes the mirror by changing the plot; a fixture
+parked off the rig has no side. Today that is MAC WASH #2 and BEAM 230W 7R #2
+and #4 (fixtures 34, 21 and 23).
 
 ## Running on the music's beat
 
 The show runs on the clock, and one dial re-times it. `Tempo Show` sits on
-page 1: tap `M` to the music and the colour wheel, the gobo and colour-beam
-animations, the prism and the dimmer pulse all follow. The dial's time is one
+page 1: tap `M` to the music and the colour wheels, the mix wheels, the gobos,
+the prism, the dimmer chases and the ping-pong all follow. The dial's time is one
 tap, and each layer carries its own **multiplier** - how many taps it is worth
 (`VCSpeedDial::applyFunctionsTime` computes `duration = time x multiplier`).
 That multiplier is the whole trick: give every layer the same one and a single
@@ -318,12 +333,15 @@ only one built with big buttons and sentences on them.
 | Frame | What is in it |
 | --- | --- |
 | `LA SALA ESTÁ ASÍ` (solo) | `AUTO` at a quarter of the screen, the four moments, `BLANCO TOTAL` (work light) and `TODO NEGRO`. Exactly one runs at a time |
+| `HUMO AMBIENTE` (solo) | how often the haze fires by itself: every 1 (`J`), 2, 4 or 8 minutes |
 | `GOLPES` (plain) | `FLASH`, `FLASH LENTO`, `FLASH COLOR`, `HUMO YA`, `HUMO VERT`, `STROBO`, `STROBO SUAVE`. These add to whatever state is running |
 | `SI ALGO VA MAL` | `PARAR TODO` - a `StopAll` button with a 1 s fade, driving no function of its own. `APAGON` - a `Blackout` action, and it latches: the first press forces every output to zero regardless of what is running underneath; the second press lifts it and gives that back. AUTO does nothing while the room is blacked out - it has to be pressed after the second `APAGON`, not instead of it |
 
-Every button on this page carries its own key in its caption (`AUTO — el show
-se lleva solo · Q`), and five lines of plain Spanish under the frames say what
-the two halves of the page are for. Nobody reads a key map at a venue.
+Beside the frames sits the `Tempo Show` dial (`M`), described above.
+
+Every button on this page that has a key carries it in its caption (`AUTO —
+secuencia automática · Q`), and lines of plain Spanish between the frames say
+what each part of the page is for. Nobody reads a key map at a venue.
 
 **Each button also carries a glyph, and the caption starts with it** (`▶ AUTO`,
 `⚡ FLASH`, `☁ HUMO YA`, `↔ AUTO normal`): "ni un solo icono en los botones"
@@ -352,26 +370,28 @@ return completely.
 
 | Frame | Hook first | Picks |
 | --- | --- | --- |
+| `GOLPES DE COLOR` (plain) | - | eighteen colours that show only while held |
 | `COLOR` | `Colores completos`, `Colores simples`, `Pastel tenue`, `Multicolor`, `Rueda Mezcla`, `Luz Charla` | the palette's colours (white excepted) and both rainbows |
 | `PIXELES` | `AUTO paneles`, `Paneles Charla` | twelve panel effects and `Paneles Manual` |
 | `CABEZAS` | `AUTO lento`, `AUTO normal`, `AUTO rapido`, `Centro` | movement figures, fan, cross and stage aim |
 | `GOBOS` | `AUTO gobos`, `Reposo` | gobos, dealt gobos and shakes in two inner pages |
 | `PRISMA` | `AUTO prisma`, `Reposo` | all prism positions and rotations |
 
-Every family is a `SoloFrame`: pressing a pick stops that family's AUTO hook,
-and pressing its hook releases the pick and gives the family back to the room
-state. The hooks are the state-owned interfaces, not extra looks: `Luz Charla`
-is a Collection over its warm base and the beams' white wheel position.
-`Paneles Charla` is the separate PIXELES hook: it sets only the programmed
-panels' manual/off programme mode. Its intensity bases (`Intensidad Total` and
-`Intensidad Charla Pixeles`) belong directly to `Momento Charla`, outside the
-COLOR and PIXELES frames, so pressing a pick cannot turn the talk look black.
-`Pixeles ON` leaves programme mode to `Ciclo Paneles Mixto` on those panels,
-while continuing to park the mode of other matrix-lit fixtures. A state change
-(`Q`, `F1`-`F4`) also brings its own family choices back.
+Every family from `COLOR` down is a `SoloFrame`: pressing a pick stops that
+family's AUTO hook, and pressing its hook releases the pick and gives the
+family back to the room state. The hooks are the state-owned interfaces, not
+extra looks: `Luz Charla` is a Collection over its warm base and the beams'
+white wheel position. `Paneles Charla` is the separate PIXELES hook: it sets
+only the programmed panels' manual/off programme mode. Its intensity bases
+(`Intensidad Total` and `Intensidad Charla Pixeles`) belong directly to
+`Momento Charla`, outside the COLOR and PIXELES frames, so pressing a pick
+cannot turn the talk look black. `Pixeles ON` leaves programme mode to `Ciclo
+Paneles Mixto` on those panels, while continuing to park the mode of other
+matrix-lit fixtures. A state change (`Q`, `F1`-`F4`) also brings its own family
+choices back.
 
 Pressing an active pick again stops it without restarting the hook, so that
-family stays still until its AUTO or a room state retakes it. Stopping the rig
+family rests on its floor until its AUTO or a room state retakes it. Stopping the rig
 colour-wheel hook aborts its 800 ms crossfade; the pick enters over the outgoing
 scene's fade-out rather than as a hard cut.
 
@@ -392,10 +412,11 @@ prism pick can be recovered by the energy cycle at its next step (up to eight
 minutes); take a Moment first for a long manual look. `TODO NEGRO` is a normal
 Toggle Scene, so its zero values remain HTP and do not use `ForceLTP`; use the
 global `Backspace` panic control when an immediate stop of every running
-function is required. The seven global JUGAR hooks keep their letters; picks
-and reset-strip duplicates have no keyboard keys. The colour hits above the families are held `Flash`
-buttons with `Override` and `ForceLTP`; they replace the running colour only
-while pressed and never mix red over cyan into white.
+function is required. Eight hooks have letters (`W` `C` `L` `R` `E` `A` `G`
+`P`) and so do the two rainbows; the other picks, hooks and reset-strip
+duplicates have no keyboard keys. The colour hits above the families are held
+`Flash` buttons with `Override` and `ForceLTP`; they replace the running colour
+only while pressed and never mix red over cyan into white.
 
 ### Page 3 - Control
 
@@ -404,7 +425,10 @@ beside JUGAR. The colour bank per fixture group is on keys 1-0 (with the colour
 named on the button), alongside the XY pad, `Vel. Movimiento`, the dimmer
 looks, fixture strobes, the `Master General` slider (the workspace's own
 GrandMaster, scaling every output under whatever is already running),
-`Humo Vertical`, held beam-colour picks, and the audio triggers.
+`Humo Vertical`, held beam-colour picks, and the audio triggers with their
+`Golpe Graves` button. The `Ráfagas del desk` frame is the tablet's: bursts of
+smoke, strobe, flash and colour that stop by themselves after a few seconds, so
+a lost connection cannot leave one on.
 
 **The colour banks and held beam-colour picks are held, not latched**
 (2026-09-02). Red, green and blue are Intensity channels and QLC+ mixes them
@@ -420,20 +444,21 @@ it to restore the state's colour in the same frame.
 The material the show is built from, not buttons for a set: the two-colour
 mixes, the matrix effects, the per-group wheels and matrix cycles, the
 `MultiColor BEAM` looks (the beams' continuous half-colour channel - two
-colours in one beam - per beam and per mirrored pair, the old console's
-"Multi Color"), the panels' forty-two built-in effects, and beside those a
-`Vel. Paneles` fader - a Level
-slider over the four panels' speed channel, the hand-built console's "Strobo
-LED Effect Speed". The channel is in the Speed group, so it is LTP, not HTP:
-the fader *monitors* the running value (the cycle's 200) until somebody moves
-it, and from then on its Override fader wins outright - at zero too, which is
-the slowest, not "the cycle's" - until the red reset X hands the channel back
-(`VCSlider::writeDMXLevel`, 2026-09-02). The two-colour mixes on this page
-are held with ForceLTP like the banks, for the reason given on page 3. The two
-multipage frames inside carry a label per page naming the group, because three
-pages of identically captioned buttons is not a page count, it is a guess - and
-the page carries a paragraph saying what it is for, because 180 buttons
-otherwise read as something somebody is supposed to be using.
+colours in one beam - per beam and per mirrored pair, the old console's "Multi
+Color"), the panels' forty-two built-in effects, and beside those a `Vel.
+Paneles` fader - a Level slider over the four panels' speed channel, the
+hand-built console's "Strobo LED Effect Speed". The channel is in the Speed
+group, so it is LTP, not HTP: the fader *monitors* the running value (the
+cycle's 200) until somebody moves it, and from then on its Override fader wins
+outright - at zero too, which is the slowest, not "the cycle's" - until the red
+reset X hands the channel back (`VCSlider::writeDMXLevel`, 2026-09-02). `VEL.
+AUTO` beside it moves that speed up and down by itself, and `Matriz en vivo` is
+a live matrix widget. The two-colour mixes on this page are held with ForceLTP
+like the banks, for the reason given on page 3. The two multipage frames inside
+carry a label per page naming the group, because five pages of identically
+captioned buttons is not a page count, it is a guess - and the page carries a
+paragraph saying what it is for, because 245 buttons otherwise read as
+something somebody is supposed to be using.
 
 Two rules shape all four pages:
 
@@ -458,28 +483,45 @@ only keys that cannot collide with a colour bank on 1-0.
 | `F4` | Momento Locura | page 1 |
 | `X` | Blanco Total | page 1 |
 | `º` | Todo Negro | page 1 |
-| `Space` | Flash 100% (Flash - white, shutters strobing fast) | page 1 |
-| `-` | Flash 50% (Flash - same white, half the strobe speed) | page 1 |
-| `.` | Flash Color (Flash - strobe over the running colour) | page 1 |
-| `H` | Humo ON (Flash - the burst, held) | page 1 |
-| `F` / `T` | Strobo Rapido / Medio (Flash - every shutter strobing, fast / slow) | page 1 |
-| `C` | Color Beam Animacion | page 1 |
-| `Backspace` | PARAR TODO (StopAll) | page 1 |
-| `W` / `C` / `L` / `R` | the four automatic colour modes: completos, simples, pastel, multicolor | page 2 |
+| `Space` | Flash 100% (held - white, shutters strobing fast) | page 1 |
+| `-` | Flash 50% (held - same white, half the strobe speed) | page 1 |
+| `.` | Flash Color (held - strobe over the running colour) | page 1 |
+| `F` | Strobo Rapido (held - every shutter strobing, fast) | page 1 |
+| `T` | Strobo Medio (held - the same, slow) | page 1 |
+| `H` | Humo ON (held - the burst) | page 1 |
+| `U` | Humo Vertical YA (held - the vertical smoke) | page 1 |
+| `J` | Humo Auto (the haze timer, every minute) | page 1 |
+| `M` | Tempo Show (tap the beat, every layer follows) | page 1 |
+| `M` | Vel. Movimiento (the same taps, for the heads) | page 3 |
+| `Backspace` | StopAll (`PARAR TODO`) | page 1 |
+| `Escape` | Blackout (`APAGON` - it latches: press again to lift it) | page 1 |
+| `W` | Rueda Colores (colour mode: completos) | page 2 |
+| `C` | Rueda Simples (colour mode: simples) | page 2 |
+| `L` | Rueda Pastel (colour mode: pastel tenue) | page 2 |
+| `R` | Rueda Multicolor (colour mode: multicolor) | page 2 |
 | `E` | Rueda Mezcla | page 2 |
 | `A` | Movimientos Cabezas | page 2 |
-| `G` / `P` | Gobo Animacion / Prisma Animacion | page 2 |
-| `'` / `¡` | Arcoiris Simultaneo / Arcoiris Pasos (relative RGB rainbows) | page 2 |
+| `G` | Gobo Animacion | page 2 |
+| `P` | Prisma Animacion | page 2 |
+| `'` | Jugar · Arcoiris Simultaneo (relative RGB rainbow) | page 2 |
+| `¡` | Jugar · Arcoiris Pasos (the same, out of phase) | page 2 |
+| `V` | Dimmer Chase (the sweep) | page 3 |
+| `B` | Dimmer Chase 2 (the sweep, the other way) | page 3 |
+| `Z` | Dimmer PingPong | page 3 |
+| `K` | Dimmer Secuencia (rotation of the three) | page 3 |
+| `S` | Strobo ON (shutter) | page 3 |
+| `D` | Strobo OFF (shutter) | page 3 |
+| `N` | Humo Vertical (vertical smoke with its light) | page 3 |
 | `1`-`0` | held colour banks | page 3 |
-| `J` | Humo Auto (the haze timer; the rhythm row is on page 1) | page 1 |
-| `V` / `B` | Dimmer Chase / Dimmer Chase 2 (the sweep, each way) | page 3 |
-| `Z` / `K` | Dimmer PingPong / Dimmer Secuencia (rotation of the three) | page 3 |
-| `S` / `D` | Strobo ON / OFF (shutter) | page 3 |
-| `M` | tap tempo on `Tempo Show` (tap the beat, every layer follows) | page 1 |
-| `PgDn` / `PgUp` | next / previous page | anywhere |
+| `PgDown` | next page | anywhere |
+| `PgUp` | previous page | anywhere |
+
+`tests/test_operator_manual.py` compares this table, and the pad grids below,
+with the shipped console. `Vibra-beats.qxw` has the same keys except `M`: it
+follows the music and has no dial to tap.
 
 Keys 1-0 are on every colour bank: every widget sees every key press, so `1`
-lights red on the heads, the bars and the PARs at once - for as long as it is
+lights red on all five groups at once - for as long as it is
 held (the banks are Flash buttons with ForceLTP, see page 3). As on the hand-built
 console, `9` and `0` are not solids: they are the alternating `Azul / Rojo`
 and `Rojo / Azul` looks (restored 2026-08-28; Naranja and Rosa stay in the
@@ -540,22 +582,32 @@ table means changing what is written on the hardware.
 
 | | | | |
 | --- | --- | --- | --- |
-| **13** Flash | **14** Flash lento | **15** Flash color | **16** Color Beam |
-| **9** Humo ya | **10** Humo | **11** Strobo | **12** Strobo suave |
+| **13** Flash | **14** Flash lento | **15** Flash color | **16** *(libre)* |
+| **9** Humo vert | **10** Humo ya | **11** Strobo | **12** Strobo suave |
 | **5** AUTO | **6** Fiesta | **7** Locura | **8** Tranquilo |
-| **1** Blanco | **2** Negro | **3** Charla | **4** *(libre)* |
+| **1** Blanco total | **2** Todo negro | **3** Charla | **4** *(libre)* |
 
 The first column is the punch, the second the gentler version of the same
-thing. Pad 4 is free on purpose, and the panic pair is deliberately **off** the
-pads: `PARAR TODO` is the pause button and `APAGON` the record button, on the
-right edge, where a missed hit cannot reach them. They are control changes, so
-they answer on either bank. The arrows `<` and `>` page the console, and were
-measured not to move the pads' bank while doing it. Knob 1 is the grand master,
-knob 2 the tempo dial, knob 3 the movement dial.
+thing. Pad 4 is free on purpose, and pad 16 since the beam wheel lost its button
+(2026-09-22), so the `C.B.A` written on it no longer means anything. The panic
+pair is deliberately **off** the pads: `PARAR TODO` is the pause button and
+`APAGON` the record button, on the right edge, where a missed hit cannot reach
+them. They are control changes, so they answer on either bank. The arrows `<`
+and `>` page the console, and were measured not to move the pads' bank while
+doing it. Knob 1 is the grand master, knob 2 the tempo dial, knob 3 the
+movement dial.
 
 **JUGAR lives on the second bank.** Press `PAD BANK` and the same top two rows
-become the JUGAR hooks - Rueda Colores, Rueda Mezcla, Movimientos, Gobos on
-the top row; Prisma, Humo Auto and the two rainbows under them. It was written
+become the JUGAR hooks; the bottom two do nothing there:
+
+| | | | |
+| --- | --- | --- | --- |
+| **13** Colores completos | **14** Mezcla | **15** AUTO normal | **16** AUTO gobos |
+| **9** AUTO prisma | **10** Humo cada 1 min | **11** Arcoiris junto | **12** Arcoiris fases |
+| **5** *(libre)* | **6** *(libre)* | **7** *(libre)* | **8** *(libre)* |
+| **1** *(libre)* | **2** *(libre)* | **3** *(libre)* | **4** *(libre)* |
+
+`AUTO normal` is the heads' movement cycle. The bank was written
 against `SHIFT` until a capture on 2026-08-29 proved SHIFT sends no MIDI at
 all: it selects the functions silkscreened on the pads themselves (SWING,
 LATCH, SYNC), which never leave the device, so those eight buttons had never
@@ -574,10 +626,11 @@ separate from QLC+ because the LEDs are not MIDI at all; it lives in
 `docs/smc-pad-led.md` is the whole story. Its colours are this show's
 `QLC+ Setups/Vibra.pads.json`, which `qlctool pad-palette` writes from
 `Vibra.qxw` and `tests/test_pad_palette.py` pins. On a machine that runs the
-show it is installed once, and again whenever that file changes:
+show it is installed once, from a clone next to this one, and again whenever
+that file changes:
 
 ```sh
-~/p/smc-pad/install-bridge.sh ~/p/DMX-Fixtures-qlctool/"QLC+ Setups/Vibra.pads.json"
+../smc-pad/install-bridge.sh "$PWD/QLC+ Setups/Vibra.pads.json"
 ```
 
 It starts at login, ahead of QLC+, which is the order it needs: the daemon
@@ -676,12 +729,12 @@ still does.
 `-w` turns on QLC+'s own web server, on port 9999 unless `--wp <port>`
 overrides it - `-w`/`--wp` confirmed on the installed 5.2.2, the default port
 number read from the same engine source that grounds the rest of this repo's
-QLC+5 claims (`webaccessbase.cpp`, `DEFAULT_PORT_NUMBER`). Add it to the
-launch line: `qlcplus -k -f -w -o "QLC+ Setups/Vibra-split.qxw"`. Then, phone
-and Mac on the same network, `http://<mac-ip>:9999` in a browser gets a touch
-copy of the Virtual Console - useful for confirming a look while standing at
-the rig instead of at the laptop, which is what most of the "confirm on site"
-items in `TODO.md` are waiting on. The web build declares Button, Frame and
+QLC+5 claims (`webaccessbase.cpp`, `DEFAULT_PORT_NUMBER`). Add it to the launch
+line: `qlcplus -k -f -w -o "QLC+ Setups/Vibra-split.qxw"`. Then, phone and Mac
+on the same network, `http://<mac-ip>:9999` in a browser gets a touch copy of
+the Virtual Console - useful for confirming a look while standing at the rig
+instead of at the laptop, which is what most of the "confirm on site" tasks in
+the backlog (`todo/`) are waiting on. The web build declares Button, Frame and
 SpeedDial support (also Slider, XYPad, CueList, Clock, AudioTriggers), so page
-1's frames and buttons, JUGAR's buttons, and page 3's two speed dials all come through - the
-phone shows what the laptop shows, not a cut-down page.
+1's frames and buttons, JUGAR's buttons, and page 3's two speed dials all come
+through - the phone shows what the laptop shows, not a cut-down page.
