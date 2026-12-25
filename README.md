@@ -22,7 +22,7 @@ credentials - is deliberately not in it.
 | `tests/` | The show's tests: the pinned toolkit still generates the three workspaces byte for byte. |
 | `requirements.txt` | The toolkit, pinned to a `spectalive/qlctool` release. |
 | `QLC+ Setups/Vibra.pads.json` | The pad palette for the SMC-PAD LED bridge, written by `qlctool pad-palette` from `Vibra.qxw` and pinned byte for byte by `tests/test_pad_palette.py`. The bridge, and the MIDI/BLE tools that mapped the controller and reverse-engineered its LED protocol, live in [spectalive/smc-pad](https://github.com/spectalive/smc-pad). |
-| `todo/` | The backlog, one file per task, kept with [tadu](https://github.com/syntopica/tadu), including what is blocked on somebody standing at the rig. |
+| `.tadu/` | The backlog, one file per task, kept with [tadu](https://github.com/syntopica/tadu), including what is blocked on somebody standing at the rig. |
 
 ## The show, briefly
 

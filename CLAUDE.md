@@ -51,7 +51,7 @@ which loads it in headless QLC+.
 
 ## The backlog
 
-The backlog is this repository's own tadu store under `todo/`, not the one in
+The backlog is this repository's own tadu store under `.tadu/`, not the one in
 `~/p`. The workflow is the tadu rule in [AGENTS.md](AGENTS.md).
 
 ## QLC+'s own source is at `~/p/qlcplus`
@@ -75,7 +75,7 @@ algorithms.
   pad palette match it.
 - the toolkit, installed from `spectalive/qlctool` (pinned in
   `requirements.txt`) into the repo-root `.venv`.
-- `todo/` (tadu) - what is still open, and what is blocked on somebody watching the
+- `.tadu/` (tadu) - what is still open, and what is blocked on somebody watching the
   rig.
 
 The private context - the show machine, its access, and the decisions behind
